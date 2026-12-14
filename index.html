@@ -4,42 +4,92 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quynh Nhu Dang | Software Engineer</title>
+    <meta name="description" content="Quynh Nhu Dang — software engineer and USF Computer Science graduate building across AI/ML, systems, full-stack and cybersecurity. Projects, experience and research.">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quynh Nhu Dang | Software Engineer">
+    <meta property="og:description" content="Software engineer building across AI/ML, systems, full-stack and cybersecurity.">
+    <meta property="og:url" content="https://quynhnhudang.github.io/">
+    <meta property="og:image" content="https://quynhnhudang.github.io/image_58a85e.jpg">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='%23F8B3C3'%3EQND%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-    
+
     <style>
+        /* ==========================================================
+           Design tokens
+           ========================================================== */
         :root {
             --primary-color: #F8B3C3;
-            --accent-color: #D6A4B8; 
-            --bg-color: #0a0a0a; 
+            --accent-color: #D6A4B8;
+            --bg-color: #0a0a0a;
             --text-color: #e0e0e0;
+            --muted-color: #a8a8a8;
             --heading-color: #ffffff;
-            --nav-bg: rgba(10, 10, 10, 0.8);
+            --nav-bg: rgba(10, 10, 10, 0.85);
             --card-bg: rgba(25, 25, 25, 0.6);
-            --border-color: rgba(255, 255, 255, 0.05);
+            --card-bg-solid: #151515;
+            --border-color: rgba(255, 255, 255, 0.07);
             --primary-transparent: rgba(248, 179, 195, 0.15);
+            --radius: 16px;
+            --nav-height: 96px;
         }
 
-        * {
-            box-sizing: border-box;
-            cursor: none; 
-        }
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
-        body { 
-            font-family: 'Poppins', sans-serif; 
-            margin: 0; 
-            padding: 0; 
-            color: var(--text-color); 
-            line-height: 1.7; 
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.7;
             background-color: var(--bg-color);
             overflow-x: hidden;
         }
 
+        a { color: var(--primary-color); }
+
+        :focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px; height: 1px;
+            padding: 0; margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: 1rem;
+            top: -4rem;
+            z-index: 10000;
+            background: var(--primary-color);
+            color: #1a1a1a;
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: top 0.2s ease;
+        }
+        .skip-link:focus { top: 1rem; }
+
+        /* ==========================================================
+           Custom cursor (only enabled by JS on fine-pointer devices)
+           ========================================================== */
         .cursor-dot, .cursor-outline {
+            display: none;
             position: fixed;
             top: 0; left: 0;
             transform: translate(-50%, -50%);
@@ -47,6 +97,10 @@
             z-index: 9999;
             pointer-events: none;
         }
+        html.has-custom-cursor,
+        html.has-custom-cursor * { cursor: none; }
+        html.has-custom-cursor .cursor-dot,
+        html.has-custom-cursor .cursor-outline { display: block; }
         .cursor-dot {
             width: 8px; height: 8px;
             background-color: var(--primary-color);
@@ -62,41 +116,78 @@
             border-color: transparent;
         }
 
-        nav { 
+        /* ==========================================================
+           Navigation
+           ========================================================== */
+        nav {
             position: fixed;
             top: 0; width: 100%;
             padding: 2rem 4rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 2rem;
             z-index: 100;
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
+            transition: padding 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+        nav.scrolled {
+            padding-top: 1.1rem;
+            padding-bottom: 1.1rem;
+            background-color: var(--nav-bg);
+            border-bottom-color: var(--border-color);
         }
         .nav-logo {
             font-weight: 700;
             font-size: 1.2rem;
             color: var(--heading-color);
             letter-spacing: 1px;
+            text-decoration: none;
         }
         .nav-email {
             font-size: 0.9rem;
             opacity: 0.7;
+            color: var(--text-color);
+            text-decoration: none;
         }
+        .nav-email:hover { opacity: 1; color: var(--primary-color); }
         .nav-links {
             display: flex;
-            gap: 3rem;
+            gap: 2.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
         }
-        nav a { 
+        .nav-links li { margin: 0; }
+        .nav-links a {
             color: var(--heading-color);
-            text-decoration: none; 
-            font-weight: 500; 
+            text-decoration: none;
+            font-weight: 500;
             font-size: 0.9rem;
             letter-spacing: 1px;
             text-transform: uppercase;
             transition: color 0.3s ease;
         }
-        nav a:hover { color: var(--primary-color); }
+        .nav-links a:hover,
+        .nav-links a[aria-current="true"] { color: var(--primary-color); }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--heading-color);
+            border-radius: 10px;
+            width: 44px; height: 44px;
+            padding: 0;
+            align-items: center;
+            justify-content: center;
+        }
+        .menu-toggle svg { width: 22px; height: 22px; }
+        .menu-toggle .icon-close { display: none; }
+        .menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+        .menu-toggle[aria-expanded="true"] .icon-close { display: block; }
 
         .social-sidebar {
             position: fixed;
@@ -108,13 +199,15 @@
             gap: 2rem;
             z-index: 100;
         }
+        .social-sidebar a { display: block; line-height: 0; }
         .social-sidebar a svg {
             width: 24px;
             height: 24px;
             fill: var(--text-color);
             transition: fill 0.3s ease, transform 0.3s ease;
         }
-        .social-sidebar a:hover svg {
+        .social-sidebar a:hover svg,
+        .social-sidebar a:focus-visible svg {
             fill: var(--primary-color);
             transform: scale(1.2);
         }
@@ -137,13 +230,18 @@
         }
         .resume-link:hover { opacity: 1; color: var(--primary-color); }
 
+        /* ==========================================================
+           Hero
+           ========================================================== */
         .hero {
             height: 100vh;
+            min-height: 640px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0 10%;
             position: relative;
+            overflow: hidden;
         }
 
         .glow-orb {
@@ -184,11 +282,12 @@
             width: 300px;
         }
 
-        .hero-left h3, .hero-right h3 {
+        .hero-kicker {
             color: var(--accent-color);
             font-weight: 400;
+            font-size: 1.17rem;
             letter-spacing: 2px;
-            margin-bottom: 0.5rem;
+            margin: 0 0 0.5rem;
         }
 
         .hero-left h1 {
@@ -205,7 +304,11 @@
             font-weight: 700;
             line-height: 1.1;
             color: var(--heading-color);
+            margin: 0;
+            min-height: 2.2em;
         }
+        .cursor-blink { animation: blink 1s steps(1) infinite; color: var(--primary-color); }
+        @keyframes blink { 50% { opacity: 0; } }
 
         .hero-center {
             position: absolute;
@@ -217,37 +320,80 @@
         }
 
         .hero-image {
+            display: block;
             width: 450px;
             height: auto;
             border-radius: 20px;
             box-shadow: 0 0 50px rgba(248, 179, 195, 0.1);
-            transition: transform 0.1s ease-out; 
+            transition: transform 0.1s ease-out;
             transform-style: preserve-3d;
         }
 
-        .container { 
-            max-width: 1000px; 
-            margin: auto; 
-            padding: 6rem 2rem; 
+        .scroll-cue {
+            position: absolute;
+            left: 50%;
+            bottom: 2rem;
+            transform: translateX(-50%);
+            z-index: 10;
+            color: var(--muted-color);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .scroll-cue:hover { color: var(--primary-color); }
+        .scroll-cue svg { width: 18px; height: 18px; animation: bob 2s ease-in-out infinite; }
+        @keyframes bob { 50% { transform: translateY(5px); } }
+
+        /* ==========================================================
+           Layout + shared components
+           ========================================================== */
+        .container {
+            max-width: 1040px;
+            margin: auto;
+            padding: 6rem 2rem;
             position: relative;
             z-index: 10;
         }
-        section { margin-bottom: 6rem; }
-        h2 { 
+        section {
+            margin-bottom: 7rem;
+            scroll-margin-top: 90px;
+        }
+        h2 {
             font-size: 2.5rem;
+            line-height: 1.2;
             margin-top: 0;
             margin-bottom: 2.5rem;
             color: var(--heading-color);
             border-bottom: 2px solid rgba(255,255,255,0.1);
             padding-bottom: 1rem;
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+        }
+        .section-num {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            letter-spacing: 2px;
+        }
+        .section-intro {
+            max-width: 760px;
+            margin: -1rem 0 2.5rem;
+            color: var(--muted-color);
         }
 
-        .card { 
-            background: var(--card-bg); 
+        .card {
+            background: var(--card-bg);
             backdrop-filter: blur(16px);
-            border: 1px solid var(--border-color); 
-            padding: 2.5rem; 
-            border-radius: 16px; 
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            border-radius: var(--radius);
             margin-bottom: 1.5rem;
             transition: transform 0.4s ease, border-color 0.4s ease;
         }
@@ -255,47 +401,158 @@
             transform: translateY(-5px);
             border-color: var(--primary-color);
         }
-        .card h3 { color: var(--primary-color); margin-top: 0; margin-bottom: 0.5rem;}
+        .card h3 { color: var(--primary-color); margin-top: 0; margin-bottom: 0.5rem; line-height: 1.3; }
         .card h4 { color: var(--text-color); margin: 0 0 1.5rem 0; opacity: 0.8; font-weight: 400;}
         ul { padding-left: 1.2rem; }
         li { margin-bottom: 0.8rem; }
 
-        .skills-category {
-            margin-bottom: 2.5rem;
+        .eyebrow {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin: 0 0 0.4rem;
         }
-        .skills-category h4 {
-            color: var(--primary-color);
-            margin-bottom: 1.2rem;
-            font-size: 1.1rem;
-        }
-        
-        .icon-list {
+
+        .tech-tags {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0 0;
             display: flex;
             flex-wrap: wrap;
-            gap: 2rem;
+            gap: 0.5rem;
         }
-        
+        .tech-tags li {
+            margin: 0;
+            font-size: 0.78rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+        }
+
+        /* ==========================================================
+           About
+           ========================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+        .about-grid .card { margin-bottom: 0; }
+        .about-lead {
+            font-size: 1.15rem;
+            color: var(--heading-color);
+            margin-top: 0;
+        }
+        .about-lead strong, .about-body strong { color: var(--primary-color); font-weight: 600; }
+        .facts {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .facts li {
+            margin: 0;
+            padding: 1.25rem;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-color);
+        }
+        .fact-value {
+            display: block;
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--heading-color);
+        }
+        .fact-label { font-size: 0.85rem; color: var(--muted-color); }
+
+        .principles {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        .principles li {
+            margin: 0;
+            padding: 1.75rem;
+            border-radius: var(--radius);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+        .principles h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1.05rem;
+            color: var(--heading-color);
+        }
+        .principles p { margin: 0; font-size: 0.93rem; color: var(--muted-color); }
+        .principles a { color: var(--primary-color); text-decoration: none; border-bottom: 1px dashed currentColor; }
+
+        /* ==========================================================
+           Skills
+           ========================================================== */
+        .skills-category { margin-bottom: 2.5rem; }
+        .skills-category h3 {
+            color: var(--primary-color);
+            margin: 0 0 1.2rem;
+            font-size: 1.1rem;
+        }
+        .icon-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+            gap: 1.25rem 0.75rem;
+        }
+        .icon-list li {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.45rem;
+            text-align: center;
+        }
         .skill-icon {
-            font-size: 3.5rem;
+            font-size: 2.6rem;
+            line-height: 1;
             color: var(--text-color);
             opacity: 0.8;
             transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
         }
-        
-        .skill-icon:hover {
+        .skill-name {
+            font-size: 0.75rem;
+            color: var(--muted-color);
+            line-height: 1.3;
+        }
+        .icon-list li:hover .skill-icon {
             color: var(--primary-color);
             opacity: 1;
-            transform: translateY(-8px) scale(1.15);
+            transform: translateY(-6px) scale(1.12);
             text-shadow: 0 10px 20px var(--primary-transparent);
         }
+        .icon-list li:hover .skill-name { color: var(--primary-color); }
 
         .skills-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
             display: flex;
             flex-wrap: wrap;
             gap: 0.8rem;
         }
+        .skills-list li { margin: 0; }
+        .skills-list + .skills-list { margin-top: 0.8rem; }
         .skill-tag {
+            display: inline-block;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--border-color);
             padding: 0.5rem 1rem;
@@ -308,374 +565,1477 @@
             color: var(--primary-color);
             background: rgba(248, 179, 195, 0.1);
         }
+        .skills-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 2.5rem;
+        }
 
-        @media (max-width: 900px) {
-            * { cursor: auto !important; }
-            .cursor-dot, .cursor-outline { display: none !important; }
+        /* ==========================================================
+           Experience timeline
+           ========================================================== */
+        .timeline {
+            list-style: none;
+            margin: 0;
+            padding: 0 0 0 2rem;
+            position: relative;
+        }
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 6px; top: 0.5rem; bottom: 0.5rem;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary-color), rgba(107, 62, 117, 0.6), transparent);
+        }
+        .timeline > li { position: relative; margin: 0 0 1.5rem; }
+        .timeline > li::before {
+            content: "";
+            position: absolute;
+            left: calc(-2rem + 1px);
+            top: 2.75rem;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            border: 2px solid var(--primary-color);
+        }
+        .timeline .card { margin-bottom: 0; }
+        .role-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .role-title { margin: 0; color: var(--text-color); opacity: 0.85; }
+        .role-meta {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.35rem;
+            font-size: 0.85rem;
+            color: var(--muted-color);
+            white-space: nowrap;
+        }
+        .badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.15rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid currentColor;
+        }
+        .badge-industry { color: var(--primary-color); }
+        .badge-research { color: #c7a6f0; }
+        .badge-community { color: #9fd8c9; }
+        .timeline ul:not(.tech-tags) { margin: 0; }
 
-            nav {
-                padding: 1.5rem;
-                flex-direction: column;
-                gap: 1rem;
-                background: var(--bg-color);
-            }
-            .nav-email { display: none; }
-            .nav-links { gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+        /* ==========================================================
+           Projects
+           ========================================================== */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 0.75rem;
+        }
+        .filter-btn {
+            font: inherit;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-color);
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 0.5rem 1.1rem;
+            min-height: 40px;
+            transition: all 0.25s ease;
+        }
+        .filter-btn:hover { border-color: var(--primary-color); color: var(--primary-color); }
+        .filter-btn[aria-pressed="true"] {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #1a1a1a;
+        }
+        .filter-count { opacity: 0.65; font-size: 0.78em; margin-left: 0.15rem; }
+        .filter-status { font-size: 0.85rem; color: var(--muted-color); margin: 0 0 2rem; min-height: 1.5em; }
 
-            .social-sidebar, .resume-link { display: none; }
+        .project-group-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted-color);
+            margin: 3rem 0 1.25rem;
+        }
+        .project-group-title:first-of-type { margin-top: 0; }
 
+        .project-list { display: grid; gap: 1.5rem; }
+        .project-list .card { margin-bottom: 0; }
+
+        .project-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .project-head h3 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+        .project-sub { margin: 0; color: var(--heading-color); opacity: 0.85; }
+        .project-date {
+            flex-shrink: 0;
+            font-size: 0.8rem;
+            color: var(--muted-color);
+            padding: 0.2rem 0.7rem;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .project-body {
+            display: grid;
+            grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+            gap: 2rem;
+        }
+        .project-problem { margin-top: 0; }
+        .project-problem strong, .label {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        .label {
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0 0 0.6rem;
+        }
+        .project-body ul:not(.tech-tags) { margin: 0; }
+        .project-body li { margin-bottom: 0.6rem; }
+        .project-aside > * + * { margin-top: 1.5rem; }
+        .project-aside .tech-tags { margin-top: 0; }
+
+        .metrics {
+            margin: 0;
+            display: grid;
+            gap: 0.75rem;
+        }
+        .metrics div {
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            background: rgba(248, 179, 195, 0.06);
+            border: 1px solid rgba(248, 179, 195, 0.18);
+        }
+        .metrics dd {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--heading-color);
+        }
+        .metrics dt { font-size: 0.8rem; color: var(--muted-color); line-height: 1.4; }
+        .metrics-note { font-size: 0.75rem; color: var(--muted-color); margin: 0.5rem 0 0; }
+
+        .project-status {
+            display: flex;
+            gap: 0.5rem;
+            align-items: baseline;
+            font-size: 0.82rem;
+            color: var(--muted-color);
+            margin: 0;
+        }
+        .project-status::before {
+            content: "";
+            flex-shrink: 0;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #9fd8c9;
+            transform: translateY(-1px);
+        }
+        .project-status.is-pending::before { background: #f0c674; }
+
+        .project-details {
+            margin-top: 1.75rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+        .project-details summary {
+            list-style: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--heading-color);
+            padding: 0.4rem 0;
+        }
+        .project-details summary::-webkit-details-marker { display: none; }
+        .project-details summary::before {
+            content: "+";
+            display: inline-grid;
+            place-items: center;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 500;
+            line-height: 1;
+            transition: transform 0.25s ease;
+        }
+        .project-details[open] summary::before { content: "−"; }
+        .project-details summary:hover { color: var(--primary-color); }
+        .project-details ul { margin: 0.75rem 0 0; }
+        .project-details li { font-size: 0.93rem; }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--heading-color);
+            padding: 0.55rem 1.1rem;
+            min-height: 40px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: rgba(255,255,255,0.04);
+            transition: all 0.25s ease;
+        }
+        .btn-link svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+        .btn-link:hover { border-color: var(--primary-color); color: var(--primary-color); }
+        .btn-link.btn-primary { background: var(--primary-color); color: #1a1a1a; border-color: var(--primary-color); }
+        .btn-link.btn-primary:hover { background: transparent; color: var(--primary-color); }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+        .project-grid .card { margin-bottom: 0; padding: 1.75rem; display: flex; flex-direction: column; }
+        .project-grid h3 { font-size: 1.2rem; }
+        .project-grid .project-sub { font-size: 0.9rem; margin-bottom: 0.75rem; }
+        .project-grid p, .project-grid li { font-size: 0.92rem; }
+        .project-grid ul:not(.tech-tags) { margin: 0; }
+        .project-grid .tech-tags { margin-top: auto; padding-top: 1.25rem; }
+
+        .empty-state { color: var(--muted-color); font-style: italic; }
+
+        /* ==========================================================
+           Contact + footer
+           ========================================================== */
+        .contact-card { text-align: center; padding: 3.5rem 2.5rem; }
+        .contact-card p { max-width: 560px; margin: 0 auto 1.5rem; }
+        .contact-email {
+            display: inline-block;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            overflow-wrap: anywhere;
+        }
+        .contact-email:hover { text-decoration: underline; text-underline-offset: 6px; }
+        .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; }
+
+        footer {
+            text-align: center;
+            padding: 0 2rem 3rem;
+            font-size: 0.85rem;
+            color: var(--muted-color);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ==========================================================
+           Responsive
+           ========================================================== */
+        /* The fixed corner link would overlap content cards on narrower screens; the nav already links there. */
+        @media (max-width: 1500px) {
+            .resume-link { display: none; }
+        }
+
+        @media (max-width: 1280px) {
+            .hero { padding: 0 6%; }
+            .hero-image { width: 340px; }
+            .hero-left, .hero-right { width: 270px; }
+            .hero-left h1 { font-size: 3rem; }
+            .hero-right .typewriter { font-size: 2.1rem; }
+            .social-sidebar { left: 1.5rem; }
+        }
+
+        @media (max-width: 1080px) {
             .hero {
                 flex-direction: column;
                 justify-content: center;
                 height: auto;
                 min-height: 100vh;
-                padding: 10rem 2rem 4rem;
+                padding: 9rem 2rem 6rem;
                 text-align: center;
             }
-
             .hero-left, .hero-right { width: 100%; }
-            .hero-left h1 { font-size: 2.8rem; }
-            .hero-right .typewriter { font-size: 2rem; }
-
             .hero-center {
                 position: relative;
                 left: auto; top: auto;
                 transform: none;
-                margin: 4rem 0;
+                margin: 3rem 0;
             }
-
             .hero-image {
                 width: 100%;
-                max-width: 280px;
+                max-width: 300px;
                 transform: none !important;
             }
+            .project-body { grid-template-columns: 1fr; gap: 1.5rem; }
+            .metrics { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+        }
 
+        @media (max-width: 900px) {
+            nav, nav.scrolled {
+                padding: 0.9rem 1.5rem;
+                flex-wrap: wrap;
+                gap: 0;
+                background: var(--nav-bg);
+                border-bottom-color: var(--border-color);
+            }
+            .nav-email { display: none; }
+            .menu-toggle { display: inline-flex; }
+            .nav-links {
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                padding-top: 0.75rem;
+            }
+            .nav-links a {
+                display: block;
+                padding: 0.8rem 0.25rem;
+                border-top: 1px solid var(--border-color);
+            }
+            html.js .nav-links { display: none; }
+            html.js nav.open { background: rgba(10, 10, 10, 0.97); }
+            html.js nav.open .nav-links { display: flex; }
+            html:not(.js) .menu-toggle { display: none; }
+            html:not(.js) .nav-links { flex-direction: row; flex-wrap: wrap; gap: 0 1.25rem; justify-content: center; }
+            html:not(.js) .nav-links a { border-top: 0; }
+
+            .social-sidebar, .resume-link { display: none; }
+
+            .hero { padding-top: 7rem; }
+            .hero-left h1 { font-size: 2.8rem; }
+            .hero-right .typewriter { font-size: 2rem; }
             .orb-1 { width: 200px; height: 200px; top: 10%; left: 10%; }
             .orb-2 { width: 250px; height: 250px; bottom: 5%; right: 10%; }
+            .scroll-cue { display: none; }
 
             .container { padding: 4rem 1.5rem; }
+            section { margin-bottom: 5rem; scroll-margin-top: 80px; }
             h2 { font-size: 2rem; }
-            
-            .card { padding: 1.5rem; }
-            .icon-list { justify-content: center; gap: 1.5rem; }
-            .skill-icon { font-size: 2.8rem; }
-            .skills-list { justify-content: center; }
-            .skills-category h4 { text-align: center; }
 
-            #contact p { font-size: 1rem; word-break: break-all; }
-            #contact a { font-size: 1.2rem !important; }
+            .card { padding: 1.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .principles { grid-template-columns: 1fr; }
+            .skills-split { grid-template-columns: 1fr; }
+            .skills-category h3 { text-align: center; }
+            .skills-list { justify-content: center; }
+            .contact-card { padding: 2.5rem 1.5rem; }
+            .contact-email { font-size: 1.25rem; }
+        }
+
+        @media (max-width: 560px) {
+            .project-grid { grid-template-columns: 1fr; }
+            .hero-left h1 { font-size: 2.3rem; }
+            .hero-right .typewriter { font-size: 1.6rem; }
+            h2 { font-size: 1.7rem; }
+            .facts { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+            .facts li { padding: 1rem; }
+            .fact-value { font-size: 1.3rem; }
+            .timeline { padding-left: 1.25rem; }
+            .timeline > li::before { left: calc(-1.25rem + 1px); top: 2rem; }
+            .role-meta { align-items: flex-start; }
+            .project-head { flex-direction: column; gap: 0.5rem; }
+            .project-head h3 { font-size: 1.35rem; }
+            .icon-list { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
+            .skill-icon { font-size: 2.2rem; }
+            .filter-btn { padding: 0.45rem 0.9rem; font-size: 0.8rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+            .card:hover { transform: none; }
+            .cursor-blink { display: none; }
         }
     </style>
 </head>
-<body>
+<body id="top">
 
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav>
-        <div class="nav-logo hover-target">QND</div>
-        <div class="nav-email">qndang10@gmail.com</div>
-        <div class="nav-links">
-            <a href="#skills" class="hover-target">Skills</a>
-            <a href="#experience" class="hover-target">Work</a>
-            <a href="#projects" class="hover-target">Projects</a>
-            <a href="#contact" class="hover-target">Contact</a>
-        </div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-outline" aria-hidden="true"></div>
+
+    <nav aria-label="Primary">
+        <a href="#top" class="nav-logo" aria-label="Quynh Nhu Dang, back to top">QND</a>
+        <a href="mailto:qndang10@gmail.com" class="nav-email">qndang10@gmail.com</a>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links">
+            <span class="sr-only">Menu</span>
+            <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
     </nav>
 
     <div class="social-sidebar">
-        <a href="https://github.com/quynhnhudang" target="_blank" class="hover-target">
-            <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        <a href="https://github.com/quynhnhudang" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
         </a>
-        <a href="https://www.linkedin.com/in/quynh-nhu-dang/" target="_blank" class="hover-target">
-            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        <a href="https://www.linkedin.com/in/quynh-nhu-dang/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
         </a>
     </div>
 
-    <a href="#experience" class="resume-link hover-target">
-        EXPERIENCE <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+    <a href="#experience" class="resume-link">
+        EXPERIENCE <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
     </a>
 
-    <div class="hero">
-        <div class="glow-orb orb-1"></div>
-        <div class="glow-orb orb-2"></div>
-        <div class="orb-small"></div>
+    <header class="hero">
+        <div class="glow-orb orb-1" aria-hidden="true"></div>
+        <div class="glow-orb orb-2" aria-hidden="true"></div>
+        <div class="orb-small" aria-hidden="true"></div>
 
         <div class="hero-left">
-            <h3>Hello! I'm</h3>
+            <p class="hero-kicker">Hello! I'm</p>
             <h1>QUYNH NHU<br>DANG</h1>
         </div>
 
         <div class="hero-center">
-            <img src="image_58a85e.jpg" alt="Profile Character" class="hero-image" id="interactive-img">
+            <img src="image_58a85e.jpg" alt="Hand-drawn illustration of Quynh Nhu Dang with glasses and shoulder-length hair" class="hero-image" id="interactive-img" width="769" height="769">
         </div>
 
         <div class="hero-right">
-            <h3>An</h3>
-            <div class="typewriter"><span id="type-text"></span><span class="cursor-blink">|</span></div>
+            <p class="hero-kicker" id="role-article" aria-hidden="true">A</p>
+            <p class="typewriter" aria-hidden="true"><span id="type-text">SOFTWARE ENGINEER</span><span class="cursor-blink">|</span></p>
+            <p class="sr-only">Software engineer working across AI engineering and full-stack development.</p>
         </div>
-    </div>
 
-    <div class="container">
-        
-        <section id="skills">
-            <h2>Technical Stack</h2>
-            <div class="card hover-target">
-                
+        <a href="#about" class="scroll-cue">
+            Scroll
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+    </header>
+
+    <main class="container" id="main">
+
+        <!-- =====================================================
+             ABOUT
+             ===================================================== -->
+        <section id="about" aria-labelledby="about-title">
+            <h2 id="about-title"><span class="section-num">01</span> About</h2>
+            <div class="about-grid">
+                <div class="card">
+                    <p class="about-lead">I'm a Tampa-based software engineer with a <strong>B.S. in Computer Science</strong> and a <strong>B.A. in Mathematics</strong> from the University of South Florida.</p>
+                    <div class="about-body">
+                        <p>My work has taken me from <strong>surgical robotics software</strong> at Medtronic and <strong>penetration testing</strong> supporting Department of Defense cybersecurity, to <strong>cancer genomics</strong> at Moffitt, <strong>federated learning</strong> research at USF, and <strong>human-computer interaction</strong> research at Carnegie Mellon that I co-authored for CHI 2023.</p>
+                        <p style="margin-bottom:0">On my own time I build systems end to end: multi-agent AI assistants grounded in knowledge graphs, a C++ order-matching engine with ML trade surveillance, CUDA/TensorRT edge-inference pipelines, and full-stack apps on .NET, Angular and React. I enjoy bridging rigorous mathematical thinking and practical engineering.</p>
+                    </div>
+                </div>
+                <ul class="facts" aria-label="At a glance">
+                    <li><span class="fact-value">7</span><span class="fact-label">industry &amp; research roles</span></li>
+                    <li><span class="fact-value">CHI '23</span><span class="fact-label">co-authored research paper</span></li>
+                    <li><span class="fact-value">5</span><span class="fact-label">certifications incl. Security+ &amp; PenTest+</span></li>
+                    <li><span class="fact-value">B.S. + B.A.</span><span class="fact-label">Computer Science &amp; Mathematics, USF</span></li>
+                </ul>
+            </div>
+
+            <ul class="principles" aria-label="How I build">
+                <li>
+                    <h3>Measure before trusting</h3>
+                    <p>I benchmark against real backends and naive baselines. Measuring <a href="#project-fieldpulse">FieldPulse</a>'s embedding cache surfaced a false match that would have sent a technician the wrong repair.</p>
+                </li>
+                <li>
+                    <h3>Humans in the loop where stakes are high</h3>
+                    <p>In my <a href="#project-triage">security triage console</a> and ticket tracker, AI suggests and humans decide. Confidence tiers decide when the model gets to act alone.</p>
+                </li>
+                <li>
+                    <h3>Design for failure</h3>
+                    <p>My systems degrade instead of crashing. Missing databases fall back to in-memory stores, failed AI calls escalate rather than drop, and test seams like <a href="#project-fleetboot">FleetBoot</a>'s mock SSH client exercise the real code path.</p>
+                </li>
+                <li>
+                    <h3>Across the stack, down to the metal</h3>
+                    <p>From C++ robotic-arm control and CUDA kernels to Raspberry Pi hardware integrations and React/Angular front ends, I'm comfortable wherever the problem lives.</p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- =====================================================
+             SKILLS
+             ===================================================== -->
+        <section id="skills" aria-labelledby="skills-title">
+            <h2 id="skills-title"><span class="section-num">02</span> Technical Stack</h2>
+            <div class="card">
+
                 <div class="skills-category">
-                    <h4>Languages & Frameworks</h4>
-                    <div class="icon-list">
-                        <i class="devicon-python-plain skill-icon hover-target" title="Python"></i>
-                        <i class="devicon-cplusplus-plain skill-icon hover-target" title="C++"></i>
-                        <i class="devicon-c-plain skill-icon hover-target" title="C"></i>
-                        <i class="devicon-java-plain skill-icon hover-target" title="Java"></i>
-                        <i class="devicon-swift-plain skill-icon hover-target" title="Swift"></i>
-                        <i class="devicon-kotlin-plain skill-icon hover-target" title="Kotlin"></i>
-                        <i class="devicon-react-original skill-icon hover-target" title="React.js"></i>
-                        <i class="devicon-typescript-plain skill-icon hover-target" title="TypeScript"></i>
-                        <i class="devicon-javascript-plain skill-icon hover-target" title="JavaScript"></i>
-                        <i class="devicon-html5-plain skill-icon hover-target" title="HTML5"></i>
-                        <i class="devicon-css3-plain skill-icon hover-target" title="CSS3"></i>
-                        <i class="devicon-mysql-plain skill-icon hover-target" title="SQL"></i>
-                        <i class="devicon-bash-plain skill-icon hover-target" title="Bash"></i>
-                        <i class="devicon-lua-plain skill-icon hover-target" title="Lua"></i>
-                    </div>
+                    <h3>Languages</h3>
+                    <ul class="icon-list">
+                        <li><i class="devicon-python-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Python</span></li>
+                        <li><i class="devicon-cplusplus-plain skill-icon" aria-hidden="true"></i><span class="skill-name">C++</span></li>
+                        <li><i class="devicon-c-plain skill-icon" aria-hidden="true"></i><span class="skill-name">C</span></li>
+                        <li><i class="devicon-csharp-plain skill-icon" aria-hidden="true"></i><span class="skill-name">C#</span></li>
+                        <li><i class="devicon-java-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Java</span></li>
+                        <li><i class="devicon-typescript-plain skill-icon" aria-hidden="true"></i><span class="skill-name">TypeScript</span></li>
+                        <li><i class="devicon-javascript-plain skill-icon" aria-hidden="true"></i><span class="skill-name">JavaScript</span></li>
+                        <li><i class="devicon-swift-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Swift</span></li>
+                        <li><i class="devicon-kotlin-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Kotlin</span></li>
+                        <li><i class="devicon-mysql-plain skill-icon" aria-hidden="true"></i><span class="skill-name">SQL</span></li>
+                        <li><i class="devicon-r-plain skill-icon" aria-hidden="true"></i><span class="skill-name">R</span></li>
+                        <li><i class="devicon-bash-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Bash</span></li>
+                        <li><i class="devicon-lua-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Lua</span></li>
+                        <li><i class="devicon-html5-plain skill-icon" aria-hidden="true"></i><span class="skill-name">HTML5</span></li>
+                        <li><i class="devicon-css3-plain skill-icon" aria-hidden="true"></i><span class="skill-name">CSS3</span></li>
+                    </ul>
                 </div>
 
                 <div class="skills-category">
-                    <h4>Libraries & Deployment</h4>
-                    <div class="icon-list">
-                        <i class="devicon-tensorflow-original skill-icon hover-target" title="TensorFlow"></i>
-                        <i class="devicon-pytorch-original skill-icon hover-target" title="PyTorch"></i>
-                        <i class="devicon-opencv-plain skill-icon hover-target" title="OpenCV"></i>
-                        <i class="devicon-docker-plain skill-icon hover-target" title="Docker"></i>
-                        <i class="devicon-amazonwebservices-original skill-icon hover-target" title="AWS"></i>
-                        <i class="devicon-github-original skill-icon hover-target" title="GitHub"></i>
-                        <i class="devicon-gitlab-plain skill-icon hover-target" title="GitLab"></i>
-                    </div>
+                    <h3>AI, ML &amp; Data</h3>
+                    <ul class="icon-list">
+                        <li><i class="devicon-pytorch-original skill-icon" aria-hidden="true"></i><span class="skill-name">PyTorch</span></li>
+                        <li><i class="devicon-tensorflow-original skill-icon" aria-hidden="true"></i><span class="skill-name">TensorFlow</span></li>
+                        <li><i class="devicon-opencv-plain skill-icon" aria-hidden="true"></i><span class="skill-name">OpenCV</span></li>
+                        <li><i class="devicon-numpy-plain skill-icon" aria-hidden="true"></i><span class="skill-name">NumPy</span></li>
+                        <li><i class="devicon-pandas-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Pandas</span></li>
+                        <li><i class="devicon-scikitlearn-plain skill-icon" aria-hidden="true"></i><span class="skill-name">scikit-learn</span></li>
+                        <li><i class="devicon-jupyter-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Jupyter</span></li>
+                    </ul>
+                    <ul class="skills-list" style="margin-top:1.5rem" aria-label="More AI and ML tools">
+                        <li><span class="skill-tag">LangGraph</span></li><li><span class="skill-tag">LLM APIs (Claude, OpenAI)</span></li><li><span class="skill-tag">MediaPipe</span></li><li><span class="skill-tag">Whisper</span></li><li><span class="skill-tag">ONNX</span></li><li><span class="skill-tag">TensorRT</span></li><li><span class="skill-tag">CUDA</span></li><li><span class="skill-tag">IBM Federated Learning</span></li><li><span class="skill-tag">Bioinformatics (scRNA-seq)</span></li>
+                    </ul>
                 </div>
 
                 <div class="skills-category">
-                    <h4>Methodologies & Hardware</h4>
-                    <div class="skills-list">
-                        <span class="skill-tag">Agile</span><span class="skill-tag">Unit Testing</span><span class="skill-tag">CI/CD Pipelines</span><span class="skill-tag">RESTful API</span><span class="skill-tag">Microcontrollers</span><span class="skill-tag">Digital Signal Processors</span><span class="skill-tag">Motor Controllers</span><span class="skill-tag">ARCore</span><span class="skill-tag">MediaPipe</span>
+                    <h3>Backend, Databases &amp; Frontend</h3>
+                    <ul class="icon-list">
+                        <li><i class="devicon-fastapi-plain skill-icon" aria-hidden="true"></i><span class="skill-name">FastAPI</span></li>
+                        <li><i class="devicon-dotnetcore-plain skill-icon" aria-hidden="true"></i><span class="skill-name">ASP.NET Core</span></li>
+                        <li><i class="devicon-nodejs-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Node.js</span></li>
+                        <li><i class="devicon-express-original skill-icon" aria-hidden="true"></i><span class="skill-name">Express</span></li>
+                        <li><i class="devicon-react-original skill-icon" aria-hidden="true"></i><span class="skill-name">React</span></li>
+                        <li><i class="devicon-angular-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Angular</span></li>
+                        <li><i class="devicon-tailwindcss-original skill-icon" aria-hidden="true"></i><span class="skill-name">Tailwind</span></li>
+                        <li><i class="devicon-neo4j-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Neo4j</span></li>
+                        <li><i class="devicon-redis-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Redis</span></li>
+                        <li><i class="devicon-postgresql-plain skill-icon" aria-hidden="true"></i><span class="skill-name">PostgreSQL</span></li>
+                        <li><i class="devicon-microsoftsqlserver-plain skill-icon" aria-hidden="true"></i><span class="skill-name">SQL Server</span></li>
+                        <li><i class="devicon-sqlite-plain skill-icon" aria-hidden="true"></i><span class="skill-name">SQLite</span></li>
+                        <li><i class="devicon-android-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Android</span></li>
+                    </ul>
+                </div>
+
+                <div class="skills-category">
+                    <h3>Cloud, DevOps &amp; Tooling</h3>
+                    <ul class="icon-list">
+                        <li><i class="devicon-docker-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Docker</span></li>
+                        <li><i class="devicon-amazonwebservices-plain-wordmark skill-icon" aria-hidden="true"></i><span class="skill-name">AWS</span></li>
+                        <li><i class="devicon-linux-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Linux</span></li>
+                        <li><i class="devicon-nginx-original skill-icon" aria-hidden="true"></i><span class="skill-name">nginx</span></li>
+                        <li><i class="devicon-githubactions-plain skill-icon" aria-hidden="true"></i><span class="skill-name">GitHub Actions</span></li>
+                        <li><i class="devicon-gitlab-plain skill-icon" aria-hidden="true"></i><span class="skill-name">GitLab CI</span></li>
+                        <li><i class="devicon-github-original skill-icon" aria-hidden="true"></i><span class="skill-name">GitHub</span></li>
+                        <li><i class="devicon-cmake-plain skill-icon" aria-hidden="true"></i><span class="skill-name">CMake</span></li>
+                    </ul>
+                </div>
+
+                <div class="skills-split">
+                    <div class="skills-category">
+                        <h3>Security</h3>
+                        <ul class="skills-list">
+                            <li><span class="skill-tag">Penetration Testing</span></li><li><span class="skill-tag">Red Teaming</span></li><li><span class="skill-tag">Vulnerability Assessment</span></li><li><span class="skill-tag">Nmap</span></li><li><span class="skill-tag">Metasploit</span></li><li><span class="skill-tag">Impacket</span></li>
+                        </ul>
+                    </div>
+                    <div class="skills-category">
+                        <h3>Hardware &amp; Embedded</h3>
+                        <ul class="skills-list">
+                            <li><span class="skill-tag">Microcontrollers</span></li><li><span class="skill-tag">Digital Signal Processors</span></li><li><span class="skill-tag">Motor Controllers</span></li><li><span class="skill-tag">Raspberry Pi</span></li><li><span class="skill-tag">Arduino</span></li><li><span class="skill-tag">ARCore</span></li>
+                        </ul>
+                    </div>
+                    <div class="skills-category">
+                        <h3>Methodologies</h3>
+                        <ul class="skills-list">
+                            <li><span class="skill-tag">Agile / Scrum</span></li><li><span class="skill-tag">Unit Testing</span></li><li><span class="skill-tag">CI/CD Pipelines</span></li><li><span class="skill-tag">RESTful APIs</span></li><li><span class="skill-tag">User Studies</span></li>
+                        </ul>
+                    </div>
+                    <div class="skills-category">
+                        <h3>Certifications</h3>
+                        <ul class="skills-list">
+                            <li><span class="skill-tag">CompTIA Security+</span></li><li><span class="skill-tag">CompTIA PenTest+</span></li><li><span class="skill-tag">Scrum.org PSD I</span></li><li><span class="skill-tag">AWS Cloud Practitioner</span></li><li><span class="skill-tag">AWS AI Practitioner</span></li>
+                        </ul>
                     </div>
                 </div>
 
-                <div class="skills-category" style="margin-bottom: 0;">
-                    <h4>Certifications</h4>
-                    <div class="skills-list">
-                        <span class="skill-tag">CompTIA Security+</span><span class="skill-tag">CompTIA PenTest+</span><span class="skill-tag">Scrum.org PSD I</span><span class="skill-tag">AWS Cloud Practitioner</span><span class="skill-tag">AWS AI Practitioner</span>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             EXPERIENCE
+             ===================================================== -->
+        <section id="experience" aria-labelledby="experience-title">
+            <h2 id="experience-title"><span class="section-num">03</span> Experience</h2>
+            <ol class="timeline" reversed>
+                <li>
+                    <article class="card">
+                        <header class="role-head">
+                            <div>
+                                <h3>Medtronic</h3>
+                                <p class="role-title">R&amp;D Software Engineering Intern</p>
+                            </div>
+                            <p class="role-meta"><span class="badge badge-industry">Industry</span><span>06/2025 – 08/2025</span></p>
+                        </header>
+                        <ul>
+                            <li>Optimized the Hugo RAS robotic arm control algorithms using C++, achieving a 15% reduction in command response latency and improving the stability of surgical tool movements under load, which was validated through internal simulation tests.</li>
+                            <li>Designed and implemented Python scripts to automate data parsing and analysis from surgical logs, effectively reducing manual data processing time by 10% and accelerating critical clinical research efforts.</li>
+                            <li>Architected and trained an AI-powered CI/CD-ready tool in Python, integrating GitLab and Medtronic GPT to automate merge request reviews, delivering a functional prototype poised to reduce initial manual review effort by an estimated 25-40% and establishing a new capability for automated code quality assurance.</li>
+                        </ul>
+                        <ul class="tech-tags" aria-label="Technologies">
+                            <li>C++</li><li>Python</li><li>Surgical robotics</li><li>GitLab</li><li>LLMs</li><li>CI/CD</li>
+                        </ul>
+                    </article>
+                </li>
+                <li>
+                    <article class="card">
+                        <header class="role-head">
+                            <div>
+                                <h3>Moffitt Cancer Center</h3>
+                                <p class="role-title">Undergraduate Research Assistant</p>
+                            </div>
+                            <p class="role-meta"><span class="badge badge-research">Research</span><span>09/2024 – 05/2025</span></p>
+                        </header>
+                        <ul>
+                            <li>Developed a custom, multi-step bioinformatics pipeline in R to automate and standardize complex analyses for systems immuno-oncology. This pipeline processed two distinct genomic modalities (publicly available single-cell and bulk RNA-sequence data) to conduct transcriptomic analysis of radiation-induced gene expression in cancerous and noncancerous fibroblast cell lines.</li>
+                            <li>Automated analysis enabled the identification of conserved inflammatory and senescence-associated response pathways across varying radiation doses and time points.</li>
+                            <li>Contributed to biomarker discovery efforts to inform radiation therapy response prediction, directly supporting the lab's aim to identify key regulators and biomarkers of immune response.</li>
+                        </ul>
+                        <ul class="tech-tags" aria-label="Technologies">
+                            <li>R</li><li>Bioinformatics</li><li>Single-cell RNA-seq</li><li>Bulk RNA-seq</li><li>Immuno-oncology</li>
+                        </ul>
+                    </article>
+                </li>
+                <li>
+                    <article class="card">
+                        <header class="role-head">
+                            <div>
+                                <h3>Millennium Corporation</h3>
+                                <p class="role-title">Cybersecurity Engineering Intern</p>
+                            </div>
+                            <p class="role-meta"><span class="badge badge-industry">Industry</span><span>06/2024 – 08/2024</span></p>
+                        </header>
+                        <ul>
+                            <li>Collaborated with a team of 12 senior cybersecurity analysts to implement advanced penetration testing and red teaming methodologies, identifying and mitigating over 150 critical system vulnerabilities, which reduced the overall system risk profile.</li>
+                            <li>Utilized tools such as Nmap, Metasploit, and Impacket Python scripts for in-depth reconnaissance, vulnerability assessments, and exploitation activities, increasing threat detection accuracy by 60%.</li>
+                            <li>Delivered comprehensive security presentations to over 30 executive and technical stakeholders, influencing the adoption of three new security policies and enhancing organizational cybersecurity posture by 50%.</li>
+                            <li>Contributed to the Department of Defense's cybersecurity strategies focused on threat mitigation, achieving a 45% increase in network protection efficiency and reducing potential attack vectors.</li>
+                        </ul>
+                        <ul class="tech-tags" aria-label="Technologies">
+                            <li>Penetration testing</li><li>Red teaming</li><li>Nmap</li><li>Metasploit</li><li>Impacket</li><li>Python</li>
+                        </ul>
+                    </article>
+                </li>
+                <li>
+                    <article class="card">
+                        <header class="role-head">
+                            <div>
+                                <h3>USF Intelligent Computer Networking &amp; Security (ICNS) Laboratory</h3>
+                                <p class="role-title">REU Research Intern</p>
+                            </div>
+                            <p class="role-meta"><span class="badge badge-research">Research</span><span>07/2023 – 05/2024</span></p>
+                        </header>
+                        <ul>
+                            <li>Led a research initiative to automate Federated Learning processes using Python and the IBM FL framework, optimizing data management and model training efficiency by 25%, which significantly advanced the lab's machine learning research.</li>
+                            <li>Developed aggregator and host codes using PyTorch, NumPy, and TensorFlow libraries, increasing the accuracy and efficiency of training models by 10%.</li>
+                            <li>Conducted a literature review of over 30 research papers on AI and Machine Learning, which supported the development of new methodologies and training materials, resulting in a 40% increase in lab research output.</li>
+                        </ul>
+                        <ul class="tech-tags" aria-label="Technologies">
+                            <li>Federated learning</li><li>IBM FL</li><li>PyTorch</li><li>TensorFlow</li><li>NumPy</li><li>Python</li>
+                        </ul>
+                    </article>
+                </li>
+                <li>
+                    <article class="card">
+                        <header class="role-head">
+                            <div>
+                                <h3>Ombra</h3>
+                                <p class="role-title">Software Engineering Intern</p>
+                            </div>
+                            <p class="role-meta"><span class="badge badge-industry">Industry</span><span>08/2023 – 01/2024</span></p>
+                        </header>
+                        <ul>
+                            <li>Directed the full-stack development of an Android biometric fingerprint application using MediaPipe and OpenCV, enhancing fingerprint detection accuracy by 15% and securing two government contracts totaling $350K.</li>
+                            <li>Optimized an SQL database to improve data retrieval speed by 30%, significantly enhancing the application's user experience and contributing to a 20% increase in user engagement.</li>
+                            <li>Developed a Windows application for biometric data analysis and storage, achieving a 98% data accuracy rate through the integration of open-source and commercial ML models.</li>
+                            <li>Implemented software solutions on Raspberry Pi 4 and chemical testing hardware to detect harmful ions in water and soil samples, expanding product offerings and generating an additional $150K in revenue.</li>
+                            <li>Engaged in cross-functional collaboration with internal teams and external stakeholders, improving solution development processes by 40% and driving innovation within the team.</li>
+                        </ul>
+                        <ul class="tech-tags" aria-label="Technologies">
+                            <li>Android</li><li>MediaPipe</li><li>OpenCV</li><li>SQL</li><li>Raspberry Pi 4</li><li>Windows</li><li>Biometrics</li>
+                        </ul>
+                    </article>
+                </li>
+                <li>
+                    <article class="card">
+                        <header class="role-head">
+                            <div>
+                                <h3>Carnegie Mellon University Human-Computer Interaction Institute</h3>
+                                <p class="role-title">REU Research Intern and Research Paper Co-Author</p>
+                            </div>
+                            <p class="role-meta"><span class="badge badge-research">Research</span><span>05/2022 – 12/2022</span></p>
+                        </header>
+                        <ul>
+                            <li>Developed a Visual Studio Code extension using React.js and Node.js, which increased programming efficiency by 40% by providing advanced filtering and sorting functionalities.</li>
+                            <li>Conducted user studies involving over 50 participants to enhance user interface design, resulting in a 30% increase in user satisfaction based on survey feedback.</li>
+                            <li>Co-authored a research paper presented at CHI 2023, which was cited by other researchers within 6 months of publication, contributing significantly to the Human-Computer Interaction field.</li>
+                            <li>Worked within a team of researchers and developers, using Agile methodologies to iterate and refine software based on user feedback, resulting in a 50% reduction in user-reported issues.</li>
+                        </ul>
+                        <ul class="tech-tags" aria-label="Technologies">
+                            <li>React</li><li>Node.js</li><li>VS Code extension API</li><li>User studies</li><li>HCI research</li>
+                        </ul>
+                    </article>
+                </li>
+                <li>
+                    <article class="card">
+                        <header class="role-head">
+                            <div>
+                                <h3>Bank of America</h3>
+                                <p class="role-title">Student Intern</p>
+                            </div>
+                            <p class="role-meta"><span class="badge badge-industry">Industry</span><span>06/2021 – 08/2021</span></p>
+                        </header>
+                        <ul>
+                            <li>Collaborated with team members from Bank of America and the Boys and Girls Club of Tampa Bay to develop a proposal to enhance youth workforce readiness, resulting in the adoption of 3 new programs.</li>
+                            <li>Managed the Boys and Girls Club of America Tampa Bay database, optimizing data management processes and reducing data retrieval time by 40%.</li>
+                        </ul>
+                        <ul class="tech-tags" aria-label="Skills">
+                            <li>Data management</li><li>Program proposal</li><li>Cross-organization collaboration</li>
+                        </ul>
+                    </article>
+                </li>
+                <li>
+                    <article class="card">
+                        <header class="role-head">
+                            <div>
+                                <h3>Cyrus Greene Community Center</h3>
+                                <p class="role-title">After-School Program Founder and Instructor</p>
+                            </div>
+                            <p class="role-meta"><span class="badge badge-community">Community</span><span>01/2019 – 06/2021</span></p>
+                        </header>
+                        <ul>
+                            <li>Founded an after-school coding program for 43 elementary and middle school students from lower-income backgrounds, increasing their exposure to computer programming by 100%.</li>
+                            <li>Developed a curriculum that linked popular video games like Minecraft to coding principles, leading to a 70% improvement in student engagement and understanding of programming concepts.</li>
+                        </ul>
+                        <ul class="tech-tags" aria-label="Skills">
+                            <li>Teaching</li><li>Curriculum design</li><li>CS outreach</li>
+                        </ul>
+                    </article>
+                </li>
+            </ol>
+        </section>
+
+        <!-- =====================================================
+             PROJECTS
+             Each project carries data-categories (space-separated):
+             ai | systems | security | fullstack | research | hardware
+             ===================================================== -->
+        <section id="projects" aria-labelledby="projects-title">
+            <h2 id="projects-title"><span class="section-num">04</span> Projects</h2>
+            <p class="section-intro">From CUDA kernels and a C++ matching engine to multi-agent AI assistants and full-stack apps. Open <strong>Engineering notes</strong> on any project for the design decisions and trade-offs behind it.</p>
+
+            <div class="filter-bar" role="group" aria-label="Filter projects by category">
+                <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All <span class="filter-count"></span></button>
+                <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; ML <span class="filter-count"></span></button>
+                <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Systems &amp; Cloud <span class="filter-count"></span></button>
+                <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false">Full-Stack &amp; Mobile <span class="filter-count"></span></button>
+                <button type="button" class="filter-btn" data-filter="security" aria-pressed="false">Security <span class="filter-count"></span></button>
+                <button type="button" class="filter-btn" data-filter="hardware" aria-pressed="false">Hardware &amp; Embedded <span class="filter-count"></span></button>
+                <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">Research <span class="filter-count"></span></button>
+            </div>
+            <p class="filter-status" id="filter-status" aria-live="polite"></p>
+
+            <h3 class="project-group-title" data-group-title="featured">Featured projects</h3>
+            <div class="project-list" data-group="featured">
+
+                <!-- FieldPulse -->
+                <article class="card project-card" id="project-fieldpulse" data-categories="ai systems">
+                    <header class="project-head">
+                        <div>
+                            <p class="eyebrow">Multi-agent AI · Knowledge graph · Voice</p>
+                            <h3>FieldPulse</h3>
+                            <p class="project-sub">Hands-free diagnostic assistant for HVAC field technicians</p>
+                        </div>
+                        <span class="project-date">2026</span>
+                    </header>
+                    <div class="project-body">
+                        <div>
+                            <p class="project-problem"><strong>Problem.</strong> A technician on a ladder can't type, and a wrong repair procedure is expensive. FieldPulse turns a spoken symptom into a ranked diagnosis (likely causes, step-by-step fixes, a confidence score and a trace of how it got there) grounded in a knowledge graph instead of free-form generation.</p>
+                            <span class="label">What I built</span>
+                            <ul>
+                                <li>A six-stage <strong>LangGraph</strong> state machine: wake word + speech-to-text → PyTorch classifier → Redis retrieval agent → Neo4j diagnostic agent → recommendation agent → persist.</li>
+                                <li>A ~40k-parameter <strong>PyTorch</strong> category classifier whose hidden layer doubles as a 64-d query embedding, so rephrased questions can reuse cached answers.</li>
+                                <li>An escalating retry loop: low-confidence answers re-query the graph at widening scope (more relationship hops, then all categories) and are flagged rather than guessed.</li>
+                                <li>Graceful degradation throughout. Neo4j falls back to an in-memory graph, Redis to a no-op cache, and audio to typed input, all reported by a <code>/health</code> endpoint. Exposed via FastAPI and a CLI, packaged with Docker Compose.</li>
+                            </ul>
+                        </div>
+                        <div class="project-aside">
+                            <div>
+                                <span class="label">Measured results</span>
+                                <dl class="metrics">
+                                    <div><dt>Median cold query (live Neo4j + Redis)</dt><dd>3.41 ms</dd></div>
+                                    <div><dt>Median cached query · p99 2.20 ms</dt><dd>1.44 ms</dd></div>
+                                    <div><dt>Automated tests, running in ~1 s</dt><dd>91</dd></div>
+                                </dl>
+                                <p class="metrics-note">20 iterations × 8 queries via the repo's benchmark script.</p>
+                            </div>
+                            <ul class="tech-tags" aria-label="Technologies">
+                                <li>Python</li><li>PyTorch</li><li>LangGraph</li><li>Neo4j / Cypher</li><li>Redis</li><li>FastAPI</li><li>faster-whisper</li><li>openWakeWord</li><li>Docker Compose</li><li>pytest</li>
+                            </ul>
+                        </div>
                     </div>
+                    <details class="project-details">
+                        <summary>Engineering notes</summary>
+                        <ul>
+                            <li><strong>Caught a dangerous false match by measuring.</strong> The embedding scored two <em>different</em> repairs at 0.97 cosine similarity, higher than a true paraphrase (0.90). I added a second, independent keyword-overlap (Jaccard) gate, so paraphrases still hit the cache but a different fault can't. A regression test guards it.</li>
+                            <li><strong>Retries that actually widen.</strong> A boolean "broaden" flag re-ran the same query. Replacing it with escalating levels grew the candidate pool 0 → 4 → 10 on a test query instead of 0 → 4 → 4.</li>
+                            <li><strong>Explainable confidence.</strong> It's a weighted blend of graph match (40%), classifier confidence (25%), top-cause likelihood (20%) and fix coverage (15%), discounted ×0.85 per retry. Low-confidence answers are never cached.</li>
+                            <li><strong>Templated synthesis, not an LLM.</strong> Every sentence traces to a graph node or edge, and an LLM call alone would exceed the 200 ms latency budget.</li>
+                            <li><strong>Honest about cold start.</strong> The first execution of each query shape takes ~150–800 ms while Neo4j compiles plans. Warming them at startup is the documented next step.</li>
+                        </ul>
+                    </details>
+                    <div class="project-links">
+                        <a class="btn-link" href="https://github.com/quynhnhudang/fieldpulse" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>View code<span class="sr-only"> for FieldPulse on GitHub (opens in a new tab)</span></a>
+                    </div>
+                </article>
+
+                <!-- Security Alert Triage Console -->
+                <article class="card project-card" id="project-triage" data-categories="security ai fullstack">
+                    <header class="project-head">
+                        <div>
+                            <p class="eyebrow">AI product engineering · Security operations</p>
+                            <h3>Security Alert Triage Console</h3>
+                            <p class="project-sub">LLM first-pass triage with human-in-the-loop review and a full audit trail</p>
+                        </div>
+                        <span class="project-date">2026</span>
+                    </header>
+                    <div class="project-body">
+                        <div>
+                            <p class="project-problem"><strong>Problem.</strong> Security analysts are buried in alerts, but full automation is dangerous: auto-clearing a real attack costs far more than a few minutes of analyst time. This console uses an LLM to <em>compress the queue</em>, not to make the final call.</p>
+                            <span class="label">What I built</span>
+                            <ul>
+                                <li>A <strong>FastAPI</strong> + SQLAlchemy backend that ingests alerts, runs Claude-powered triage (classification, confidence, rationale) and routes each alert by confidence.</li>
+                                <li><strong>Three-tier routing.</strong> Alerts above 0.85 are auto-cleared but still visible and logged, 0.5–0.85 go to analysts, and below 0.5 go straight to admins. Admins can tune the thresholds live without a redeploy.</li>
+                                <li>A role-based <strong>React + TypeScript</strong> UI with an analyst queue, an escalated admin queue, override dialogs that require a label and note, per-alert audit trails, and a Recharts dashboard for override rate and accuracy by alert type.</li>
+                                <li>Deployment configs for Render/Railway (API) and Vercel (frontend).</li>
+                            </ul>
+                        </div>
+                        <div class="project-aside">
+                            <div>
+                                <span class="label">Key design choice</span>
+                                <dl class="metrics">
+                                    <div><dt>Confidence tiers instead of a single AI/human cutoff</dt><dd>3 tiers</dd></div>
+                                </dl>
+                            </div>
+                            <ul class="tech-tags" aria-label="Technologies">
+                                <li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>SQLite</li><li>Claude API</li><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Recharts</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <details class="project-details">
+                        <summary>Engineering notes</summary>
+                        <ul>
+                            <li><strong>Forced tool-use, not prompt-and-parse.</strong> Structured output is enforced with a JSON-schema tool call, which eliminates stray prose and markdown fences at the API level. The raw response is still stored for debugging.</li>
+                            <li><strong>Failures escalate, never drop.</strong> If the AI call errors or fails validation, the alert is routed to a human with the error recorded, so nothing silently disappears.</li>
+                            <li><strong>Honest accuracy metrics.</strong> Accuracy is scored against the model's <em>original</em> call, not the human-corrected label, so analyst fixes can't inflate the model's numbers.</li>
+                            <li><strong>Data.</strong> A synthetic generator mimics CICIDS2017's label distribution. The loader is a single swap point for real CICIDS2017 or UNSW-NB15 data.</li>
+                        </ul>
+                    </details>
+                    <div class="project-links">
+                        <a class="btn-link" href="https://github.com/quynhnhudang/security_alert_triage_console" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>View code<span class="sr-only"> for Security Alert Triage Console on GitHub (opens in a new tab)</span></a>
+                    </div>
+                </article>
+
+                <!-- TensorVision -->
+                <article class="card project-card" id="project-tensorvision" data-categories="ai systems hardware">
+                    <header class="project-head">
+                        <div>
+                            <p class="eyebrow">Edge AI · GPU inference · C++ / CUDA</p>
+                            <h3>TensorVision</h3>
+                            <p class="project-sub">PyTorch → ONNX → TensorRT INT8 vision-inference pipeline for NVIDIA edge devices</p>
+                        </div>
+                        <span class="project-date">2026</span>
+                    </header>
+                    <div class="project-body">
+                        <div>
+                            <p class="project-problem"><strong>Problem.</strong> On edge hardware like a Jetson Orin, every memory copy and millisecond matters. TensorVision is a six-phase reference implementation of a low-latency camera-to-inference pipeline, from model export to profiling.</p>
+                            <span class="label">What I built</span>
+                            <ul>
+                                <li>Exported <strong>MobileNetV3-Small</strong> from PyTorch to static-shape ONNX (opset 13) with an automated numerical parity check.</li>
+                                <li>Built NVDEC hardware video decoding via <strong>GStreamer</strong>, plus a fused <strong>CUDA kernel</strong> for color conversion, bilinear resize and normalization. It writes directly into the TensorRT input buffer, with no intermediate buffer and no extra device-to-device copy.</li>
+                                <li>Wrote a <strong>TensorRT C++</strong> engine builder and an INT8 entropy calibrator with a persisted cache, running INT8 with FP16 fallback for numerically sensitive layers.</li>
+                                <li>Built a runtime with persistent device buffers, async execution on a dedicated CUDA stream, pinned-memory transfers, <strong>NVTX</strong> ranges for Nsight Systems, and an FP32-vs-INT8 benchmark script.</li>
+                            </ul>
+                        </div>
+                        <div class="project-aside">
+                            <p class="project-status is-pending">Reference implementation written for Jetson Orin / CUDA GPUs. Not yet compiled and benchmarked on NVIDIA hardware, so no latency figures are claimed.</p>
+                            <ul class="tech-tags" aria-label="Technologies">
+                                <li>C++17</li><li>CUDA</li><li>TensorRT</li><li>ONNX</li><li>PyTorch</li><li>GStreamer / NVDEC</li><li>OpenCV</li><li>CMake</li><li>Nsight Systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <details class="project-details">
+                        <summary>Engineering notes</summary>
+                        <ul>
+                            <li><strong>Calibrate on what you run.</strong> INT8 calibration tensors go through the exact same CUDA preprocessing kernel used at runtime. Calibrating on differently resized images is a common cause of INT8 accuracy loss.</li>
+                            <li><strong>Static shapes on purpose.</strong> They trade multi-resolution flexibility for build-time kernel selection and memory planning.</li>
+                            <li><strong>Profiling-friendly scheduling.</strong> The whole decode → preprocess → infer → copy chain is enqueued asynchronously and synchronized once per frame, so Nsight timelines show real overlap (or its absence) between stages.</li>
+                        </ul>
+                    </details>
+                    <div class="project-links">
+                        <a class="btn-link" href="https://github.com/quynhnhudang/TensorVision" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>View code<span class="sr-only"> for TensorVision on GitHub (opens in a new tab)</span></a>
+                    </div>
+                </article>
+
+                <!-- FinStream -->
+                <article class="card project-card" id="project-finstream" data-categories="systems ai fullstack">
+                    <header class="project-head">
+                        <div>
+                            <p class="eyebrow">Low-latency systems · Anomaly detection</p>
+                            <h3>FinStream</h3>
+                            <p class="project-sub">Trading simulator with a C++ matching engine and real-time ML trade surveillance</p>
+                        </div>
+                        <span class="project-date">2026</span>
+                    </header>
+                    <div class="project-body">
+                        <div>
+                            <p class="project-problem"><strong>Problem.</strong> Catching anomalous trades, like fat-finger orders, as they happen takes two things: a fast trading core, and a detector that adapts to what "normal" currently looks like.</p>
+                            <span class="label">What I built</span>
+                            <ul>
+                                <li>A <strong>C++17 matching engine</strong> with a price-time-priority order book, a single-producer/single-consumer queue, a memory pool, and a hand-rolled Redis client that speaks raw RESP over TCP.</li>
+                                <li>A Python market simulator using <strong>Merton jump-diffusion</strong> that publishes order flow to Redis and can inject fat-finger orders to test the detector.</li>
+                                <li>A <strong>PyTorch autoencoder</strong> (16-8-4-2-4-8-16) that scores trades by reconstruction error against an adaptive EMA threshold. Anomalies are logged to PostgreSQL and streamed over WebSocket.</li>
+                                <li>A <strong>React</strong> dashboard with canvas-rendered candlesticks, volume and a live error-vs-threshold strip, with every service wired together in Docker Compose.</li>
+                            </ul>
+                        </div>
+                        <div class="project-aside">
+                            <p class="project-status">Each component tested directly: C++ order-book and Redis-client tests, Python autoencoder tests, and Vitest frontend tests.</p>
+                            <ul class="tech-tags" aria-label="Technologies">
+                                <li>C++17</li><li>Python</li><li>PyTorch</li><li>Redis</li><li>PostgreSQL</li><li>WebSockets</li><li>React</li><li>Vite / Vitest</li><li>Docker Compose</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <details class="project-details">
+                        <summary>Engineering notes</summary>
+                        <ul>
+                            <li><strong>A threshold that can't be gamed by its own anomalies.</strong> The EMA baseline updates only on points classified as normal. Otherwise a burst of anomalies drags the mean up until the detector stops flagging them.</li>
+                            <li><strong>No heavy dependencies where they aren't needed.</strong> The engine only needs publish/subscribe, so a minimal RESP client replaced a full Redis library.</li>
+                            <li><strong>Next steps.</strong> Train the autoencoder on historical trades (it currently ships untrained and relies on the adaptive baseline for a relative signal) and add snapshot/replay persistence to the order book.</li>
+                        </ul>
+                    </details>
+                    <div class="project-links">
+                        <a class="btn-link" href="https://github.com/quynhnhudang/finstream" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>View code<span class="sr-only"> for FinStream on GitHub (opens in a new tab)</span></a>
+                    </div>
+                </article>
+
+                <!-- Client Ticket Tracker -->
+                <article class="card project-card" id="project-tickets" data-categories="fullstack systems">
+                    <header class="project-head">
+                        <div>
+                            <p class="eyebrow">Full-stack · .NET · Cloud deployment</p>
+                            <h3>Client Ticket Tracker</h3>
+                            <p class="project-sub">Support-ticket system modeling the intake → triage → escalate → resolve loop</p>
+                        </div>
+                        <span class="project-date">2026</span>
+                    </header>
+                    <div class="project-body">
+                        <div>
+                            <p class="project-problem"><strong>Problem.</strong> Support teams need one place to take in client issues, enforce a consistent workflow, and hand problems to engineering with full context.</p>
+                            <span class="label">What I built</span>
+                            <ul>
+                                <li>An <strong>ASP.NET Core</strong> Web API (.NET 10, EF Core 10) and an <strong>Angular</strong> front end (standalone components, signals, lazy-loaded routes).</li>
+                                <li>A server-enforced status workflow (Open → In progress → Escalated → Resolved, plus reopen). The API returns the allowed next statuses, so the UI only offers valid moves.</li>
+                                <li>One search box with three behaviors: <code>#123</code> ID lookup, index-friendly client-name prefix, and SQL Server <strong>full-text</strong> keyword search. It uses hand-written, parameterized ADO.NET, profiled against a 50k-row dataset with query-plan comparisons.</li>
+                                <li>Escalation emails to engineering (inline-CSS HTML via MailKit/SMTP), an optional Claude triage suggestion that is <em>never</em> auto-applied, and deployment tooling for <strong>AWS EC2</strong> (nginx reverse proxy, systemd, Bash deploy script).</li>
+                            </ul>
+                        </div>
+                        <div class="project-aside">
+                            <div>
+                                <span class="label">Reliability &amp; security</span>
+                                <ul>
+                                    <li>Optimistic concurrency with row versions, so a conflicting edit returns 409 instead of silently overwriting</li>
+                                    <li>HttpOnly, SameSite=Strict cookie auth; login rate-limited to 5/min per IP</li>
+                                </ul>
+                            </div>
+                            <ul class="tech-tags" aria-label="Technologies">
+                                <li>C#</li><li>ASP.NET Core</li><li>EF Core</li><li>SQL Server</li><li>Angular</li><li>TypeScript</li><li>MailKit</li><li>AWS EC2</li><li>nginx</li><li>xUnit</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <details class="project-details">
+                        <summary>Engineering notes</summary>
+                        <ul>
+                            <li><strong>Search is the one query that drops below the ORM.</strong> EF Core handles schema and CRUD. Search uses raw SQL with explicitly typed parameters, because it benefits from hand-tuning.</li>
+                            <li><strong>A full-text subtlety.</strong> SQL Server's multi-column <code>CONTAINS</code> requires every term in the <em>same</em> column, so I indexed a computed Title + Description column instead.</li>
+                            <li><strong>Audit history can't drift.</strong> Each status change and its history row are saved in one transaction, and foreign keys never cascade deletes.</li>
+                            <li><strong>Tested at both ends.</strong> xUnit tests cover status rules, search parsing, the email builder and the triage parser, and Angular specs cover the auth guard and HTTP interceptor.</li>
+                        </ul>
+                    </details>
+                    <div class="project-links">
+                        <a class="btn-link" href="https://github.com/quynhnhudang/client-ticket-tracker" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>View code<span class="sr-only"> for Client Ticket Tracker on GitHub (opens in a new tab)</span></a>
+                    </div>
+                </article>
+
+                <!-- FleetBoot -->
+                <article class="card project-card" id="project-fleetboot" data-categories="systems hardware">
+                    <header class="project-head">
+                        <div>
+                            <p class="eyebrow">Systems software · Infrastructure automation</p>
+                            <h3>FleetBoot</h3>
+                            <p class="project-sub">Idempotent provisioning and validation for fleets of Raspberry Pis or cloud VMs</p>
+                        </div>
+                        <span class="project-date">2026</span>
+                    </header>
+                    <div class="project-body">
+                        <div>
+                            <p class="project-problem"><strong>Problem.</strong> Bringing machines into a fleet by hand over SSH doesn't scale and leaves no audit trail. FleetBoot takes a declarative inventory, provisions only the machines that need it, validates every machine, and writes an on-call runbook for each run.</p>
+                            <span class="label">What I built</span>
+                            <ul>
+                                <li>A Python CLI (<code>provision</code> / <code>check</code> / <code>report</code>) with a <strong>pydantic</strong>-validated YAML inventory that actively rejects inline private-key material.</li>
+                                <li>An <strong>asyncio</strong> orchestrator that runs one task per machine, bounded by a semaphore, with per-machine isolation so one broken host can't take down the run.</li>
+                                <li><strong>Idempotency</strong> via a SHA-256 fingerprint of packages and config stored in SQLite, which decides whether to provision, reconcile or skip. Disk, network, services and kernel are always validated.</li>
+                                <li>A JSON report and Markdown runbook per run, with failures classified as <em>unreachable</em> or <em>in-machine</em>, because those are different incidents with different owners.</li>
+                            </ul>
+                        </div>
+                        <div class="project-aside">
+                            <p class="project-status">Full pipeline exercised in GitLab CI via a dry-run mode. Not yet run against a live Raspberry Pi fleet.</p>
+                            <ul class="tech-tags" aria-label="Technologies">
+                                <li>Python</li><li>asyncio</li><li>asyncssh</li><li>pydantic</li><li>SQLite</li><li>YAML</li><li>pytest</li><li>ruff</li><li>GitLab CI</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <details class="project-details">
+                        <summary>Engineering notes</summary>
+                        <ul>
+                            <li><strong>One code path for production and tests.</strong> Every step is written against an <code>SSHClient</code> protocol. The real async client and an in-memory mock are injected through a factory, so dry runs and CI exercise the production orchestration code rather than a separate test branch.</li>
+                            <li><strong>Deliberate trade-off.</strong> Any fingerprint change triggers a full reprovision rather than a package-level delta. That's simpler and correct at this scale, and I documented where it stops scaling.</li>
+                            <li><strong>Documented next steps.</strong> Retries with backoff for transient SSH failures, trust-on-first-use host-key pinning, and shared state for multi-operator use.</li>
+                        </ul>
+                    </details>
+                    <div class="project-links">
+                        <a class="btn-link" href="https://github.com/quynhnhudang/FleetBoot" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>View code<span class="sr-only"> for FleetBoot on GitHub (opens in a new tab)</span></a>
+                    </div>
+                </article>
+
+                <!-- NeuroSenseIQ -->
+                <article class="card project-card" id="project-neurosenseiq" data-categories="ai hardware">
+                    <header class="project-head">
+                        <div>
+                            <p class="eyebrow">Time-series ML · Medical signal monitoring</p>
+                            <h3>NeuroSenseIQ</h3>
+                            <p class="project-sub">AI-enhanced real-time nerve response monitor</p>
+                        </div>
+                        <span class="project-date">02/2025 – 07/2025</span>
+                    </header>
+                    <div class="project-body">
+                        <div>
+                            <p class="project-problem"><strong>Problem.</strong> Fixed-threshold nerve monitors can't tell a healthy signal's natural dips from real fatigue, and they miss subtle anomalies. I wanted to see whether a small sequence model could do better.</p>
+                            <span class="label">What I built</span>
+                            <ul>
+                                <li>A simulated patient-signal generator with known fatigue onset and injected anomalies, so every detector can be scored against ground truth.</li>
+                                <li>Signal filtering and sliding-window features (RMS, peak, zero-crossing rate, spectral energy) in Python for training, mirrored in <strong>C++17</strong> to represent the real-time embedded path.</li>
+                                <li>A two-headed <strong>LSTM</strong> in TensorFlow that predicts fatigue and anomalies, evaluated against a fixed-threshold baseline on held-out sessions.</li>
+                                <li>A <strong>React</strong> dashboard that replays a session like a bedside monitor and shows when each detector fires.</li>
+                            </ul>
+                        </div>
+                        <div class="project-aside">
+                            <div>
+                                <span class="label">Results (held-out sessions)</span>
+                                <dl class="metrics">
+                                    <div><dt>Anomaly recall, vs. as low as 14% for the threshold baseline</dt><dd>73–79%</dd></div>
+                                    <div><dt>Anomaly precision</dt><dd>75–95%</dd></div>
+                                    <div><dt>Typical fatigue alert after onset</dt><dd>20–35 s</dd></div>
+                                </dl>
+                                <p class="metrics-note">Ranges across repeated training runs on simulated signals.</p>
+                            </div>
+                            <ul class="tech-tags" aria-label="Technologies">
+                                <li>Python</li><li>TensorFlow</li><li>LSTM</li><li>SciPy</li><li>NumPy</li><li>C++17</li><li>React</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <details class="project-details">
+                        <summary>Engineering notes</summary>
+                        <ul>
+                            <li><strong>Tuning that mattered.</strong> I widened the trend-feature window so the signal's natural ~5 s cycle wasn't mistaken for fatigue, dropped ambiguous labels right at the onset boundary, and smoothed the alert logic. Fatigue timing went from erratic to a consistent 20–35 s window.</li>
+                            <li><strong>Why the baseline loses.</strong> The threshold detector chatters on and off for the whole session instead of committing to an alert, because healthy signals dip too.</li>
+                            <li><strong>Known variance.</strong> An occasional session still raises an early false alert, which is expected from a small model on limited data.</li>
+                        </ul>
+                    </details>
+                    <div class="project-links">
+                        <a class="btn-link" href="https://github.com/quynhnhudang/neurosenseiq" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>View code<span class="sr-only"> for NeuroSenseIQ on GitHub (opens in a new tab)</span></a>
+                    </div>
+                </article>
+
+                <!-- DATE-LM -->
+                <article class="card project-card" id="project-datelm" data-categories="research ai">
+                    <header class="project-head">
+                        <div>
+                            <p class="eyebrow">LLM research · Data attribution</p>
+                            <h3>Evaluating Data Attribution for LLMs</h3>
+                            <p class="project-sub">A survey of attribution methods using the DATE-LM benchmark (NeurIPS 2025), with Luisa De Mello</p>
+                        </div>
+                        <span class="project-date">2026</span>
+                    </header>
+                    <div class="project-body">
+                        <div>
+                            <p class="project-problem"><strong>Question.</strong> Which training examples made a language model behave the way it does? Data attribution methods try to answer that to filter toxic data, trace facts and pick better training sets. But how much do their rankings depend on how they're evaluated?</p>
+                            <span class="label">What we did</span>
+                            <ul>
+                                <li>Ported DATE-LM's evaluation code (AUPRC, Recall@50 / MRR and Gumbel top-k data selection) into a CPU-only Colab notebook. The original setup needs 8× L40S GPUs, so we used synthetic data calibrated to the paper's published results.</li>
+                                <li>Compared Rep-Sim, Grad-Dot, Grad-Sim, LESS, DataInf, EKFAC, BM25, MATES, EDU and more across three tasks: toxicity filtering, factual attribution and pre-training data selection. The analysis spans 8 figures.</li>
+                            </ul>
+                        </div>
+                        <div class="project-aside">
+                            <div>
+                                <span class="label">Takeaways</span>
+                                <ul>
+                                    <li>Attribution methods lose 20–45% AUPRC once safety-aligned refusals are mixed in with toxic data</li>
+                                    <li>Removing lexical overlap flips the factual-attribution ranking: BM25 goes from first to last</li>
+                                    <li>A cheap quality classifier (1.07× FLOPs) matches or beats gradient methods at 11× compute</li>
+                                </ul>
+                            </div>
+                            <ul class="tech-tags" aria-label="Technologies">
+                                <li>Python</li><li>NumPy</li><li>scikit-learn</li><li>Matplotlib</li><li>Google Colab</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="btn-link" href="https://github.com/quynhnhudang/Intro_to_LLMs_Project_DATE-LM" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>View notebook<span class="sr-only"> for the DATE-LM survey on GitHub (opens in a new tab)</span></a>
+                    </div>
+                </article>
+            </div>
+
+            <h3 class="project-group-title" data-group-title="more">More builds</h3>
+            <div class="project-grid" data-group="more">
+
+                <article class="card project-card" id="project-fieldops" data-categories="ai systems">
+                    <p class="eyebrow">Generative AI · Agents</p>
+                    <h3>FieldOps-Agentic Engine</h3>
+                    <p class="project-sub">Voice-activated next-best-action assistant for field network technicians · 2026</p>
+                    <ul>
+                        <li>An edge wake-word and local Whisper transcription service feeds a <strong>LangGraph</strong> workflow: entity extraction → router → <strong>Neo4j</strong> topology lookup → PyTorch severity model → LLM next-best-action with safety warnings.</li>
+                        <li>A FastAPI gateway with a Redis cache keyed by hashed queries that falls back to a live run on cache failure. Also includes a Pandas ETL into Neo4j and a GitHub Actions lint → test → Docker build pipeline.</li>
+                    </ul>
+                    <ul class="tech-tags" aria-label="Technologies">
+                        <li>LangGraph</li><li>OpenAI API</li><li>Whisper</li><li>Neo4j</li><li>Redis</li><li>FastAPI</li><li>GitHub Actions</li>
+                    </ul>
+                    <div class="project-links">
+                        <a class="btn-link" href="https://github.com/quynhnhudang/v-agentic" target="_blank" rel="noopener noreferrer">View code<span class="sr-only"> for FieldOps-Agentic Engine on GitHub (opens in a new tab)</span></a>
+                    </div>
+                </article>
+
+                <article class="card project-card" id="project-arquest" data-categories="fullstack ai">
+                    <p class="eyebrow">Augmented reality · Game dev</p>
+                    <h3>ARQuest: Realm Seekers</h3>
+                    <p class="project-sub">Augmented reality (AR) game · 01/2023 – 05/2023, later rebuilt for the web</p>
+                    <ul>
+                        <li>Developed an immersive AR game that combines virtual elements with the real world, letting players find and capture hidden virtual objects in their physical surroundings. Built with <strong>ARCore</strong> and mobile device sensors, with touchscreen interactions, a scoring system and unlockable features.</li>
+                        <li>Rebuilt it as a full-stack browser game: a <strong>Node/Express</strong> + SQLite backend with bcrypt and JWT auth, saved progress that keeps your best run, and a leaderboard. An optional camera mode uses <strong>MediaPipe</strong> hand tracking so players can pop artifacts by reaching for them.</li>
+                    </ul>
+                    <ul class="tech-tags" aria-label="Technologies">
+                        <li>ARCore</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>SQLite</li><li>JWT</li><li>MediaPipe</li>
+                    </ul>
+                    <div class="project-links">
+                        <a class="btn-link" href="https://github.com/quynhnhudang/arquest-project" target="_blank" rel="noopener noreferrer">View code<span class="sr-only"> for ARQuest on GitHub (opens in a new tab)</span></a>
+                    </div>
+                </article>
+
+                <article class="card project-card" id="project-ecommerce" data-categories="fullstack">
+                    <p class="eyebrow">Full-stack · .NET</p>
+                    <h3>E-commerce Competitor Dashboard</h3>
+                    <p class="project-sub">Tracks competitor pricing, ratings and stock status · 2026</p>
+                    <ul>
+                        <li>An <strong>ASP.NET Core MVC</strong> app using code-first EF Core against MySQL. Competitor data comes through an <code>HttpClient</code> service behind an interface, backed by a built-in mock API that simulates an Amazon-style provider.</li>
+                        <li>Refreshing uses <code>fetch()</code> with anti-forgery tokens. Price-history pages chart the last 30 data points with Chart.js, colored by trend direction.</li>
+                    </ul>
+                    <ul class="tech-tags" aria-label="Technologies">
+                        <li>C#</li><li>ASP.NET Core MVC</li><li>EF Core</li><li>MySQL</li><li>Razor</li><li>Bootstrap 5</li><li>Chart.js</li>
+                    </ul>
+                    <div class="project-links">
+                        <a class="btn-link" href="https://github.com/quynhnhudang/Ecommerce_Competitor_Dashboard" target="_blank" rel="noopener noreferrer">View code<span class="sr-only"> for E-commerce Competitor Dashboard on GitHub (opens in a new tab)</span></a>
+                    </div>
+                </article>
+
+                <article class="card project-card" id="project-voicehome" data-categories="ai hardware">
+                    <p class="eyebrow">Speech · Home automation</p>
+                    <h3>VoiceHome+</h3>
+                    <p class="project-sub">Voice-controlled home automation · 03/2022 – 09/2022</p>
+                    <ul>
+                        <li>Developed a voice-controlled home automation system using Python, enabling hands-free control of lights, appliances, temperature, and smart devices through voice commands.</li>
+                        <li>Utilized speech recognition and natural language processing techniques to interpret spoken commands, creating a seamless and intuitive user experience for home automation.</li>
+                    </ul>
+                    <ul class="tech-tags" aria-label="Technologies">
+                        <li>Python</li><li>Speech recognition</li><li>NLP</li><li>Smart devices</li>
+                    </ul>
+                </article>
+
+                <article class="card project-card" id="project-tabatha" data-categories="ai">
+                    <p class="eyebrow">Conversational AI · Mental health</p>
+                    <h3>Tabatha YYC Chatbot</h3>
+                    <p class="project-sub">Mental health chatbot · 04/2021 – 05/2022</p>
+                    <ul>
+                        <li>Led the development of a chatbot using Python to provide ~200 young adults from the Ybor Youth Clinic and 50,000+ University of South Florida students with effective access to mental health resources.</li>
+                        <li>Participated in biweekly meetings with a team of 6 to present progress updates in collaboration with the University of South Florida College of Behavioral and Community Sciences.</li>
+                    </ul>
+                    <ul class="tech-tags" aria-label="Technologies">
+                        <li>Python</li><li>Chatbot</li><li>Team lead</li>
+                    </ul>
+                </article>
+
+                <article class="card project-card" id="project-english" data-categories="fullstack">
+                    <p class="eyebrow">Web · Education</p>
+                    <h3>My English Chị</h3>
+                    <p class="project-sub">English learning website · 10/2021 – 12/2022</p>
+                    <ul>
+                        <li>Developed a website using JavaScript that teaches ~20 users the English language from the perspective of a Vietnamese speaker who resides in the United States.</li>
+                        <li>Formed curriculums that would allow for users to interact with the information that is presented.</li>
+                    </ul>
+                    <ul class="tech-tags" aria-label="Technologies">
+                        <li>JavaScript</li><li>HTML</li><li>CSS</li><li>Curriculum design</li>
+                    </ul>
+                </article>
+
+                <article class="card project-card" id="project-mindfully" data-categories="fullstack">
+                    <p class="eyebrow">iOS · Productivity</p>
+                    <h3>Mindful.ly</h3>
+                    <p class="project-sub">Time tracking iOS application · 05/2022 – 06/2022</p>
+                    <p>Formulated and developed a simplified time tracker that divides time spent during the day into four sections: mindless work, mindless play, mindful play, and mindful work.</p>
+                    <ul class="tech-tags" aria-label="Technologies">
+                        <li>iOS</li><li>Swift</li>
+                    </ul>
+                </article>
+
+                <article class="card project-card" id="project-dreamready" data-categories="hardware fullstack">
+                    <p class="eyebrow">iOS · Arduino · Health</p>
+                    <h3>DreamReady</h3>
+                    <p class="project-sub">Health tracking app · 05/2020 – 07/2020</p>
+                    <p>Engineered an iOS mobile application that paired with an Arduino Pulse Monitor to monitor sleep patterns through heartbeat, and analyze and report the respective data.</p>
+                    <ul class="tech-tags" aria-label="Technologies">
+                        <li>iOS</li><li>Swift</li><li>Arduino</li><li>Pulse sensor</li>
+                    </ul>
+                </article>
+            </div>
+
+            <p class="empty-state" id="projects-empty" hidden>No projects in this category yet.</p>
+        </section>
+
+        <!-- =====================================================
+             CONTACT
+             ===================================================== -->
+        <section id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title"><span class="section-num">05</span> Let's Connect</h2>
+            <div class="card contact-card">
+                <p>I am currently exploring new opportunities in software and ML/AI engineering. Whether it's a role, a research collaboration, or a project idea, I'd love to hear from you.</p>
+                <a href="mailto:qndang10@gmail.com" class="contact-email">qndang10@gmail.com</a>
+                <div class="contact-links">
+                    <a class="btn-link btn-primary" href="mailto:qndang10@gmail.com">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>Email me
+                    </a>
+                    <a class="btn-link" href="https://github.com/quynhnhudang" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    <a class="btn-link" href="https://www.linkedin.com/in/quynh-nhu-dang/" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
                 </div>
+            </div>
+        </section>
+    </main>
 
-            </div>
-        </section>
-
-        <section id="experience">
-            <h2>Work Experience</h2>
-            <div class="card hover-target">
-                <h3>Medtronic</h3>
-                <h4>R&D Software Engineering Intern | 06/2025 - 08/2025</h4>
-                <ul>
-                    <li>Optimized the Hugo RAS robotic arm control algorithms using C++, achieving a 15% reduction in command response latency and improving the stability of surgical tool movements under load, which was validated through internal simulation tests.</li>
-                    <li>Designed and implemented Python scripts to automate data parsing and analysis from surgical logs, effectively reducing manual data processing time by 10% and accelerating critical clinical research efforts.</li>
-                    <li>Architected and trained an AI-powered CI/CD-ready tool in Python, integrating GitLab and Medtronic GPT to automate merge request reviews, delivering a functional prototype poised to reduce initial manual review effort by an estimated 25-40% and establishing a new capability for automated code quality assurance.</li>
-                </ul>
-            </div>
-            <div class="card hover-target">
-                <h3>Moffitt Cancer Center</h3>
-                <h4>Undergraduate Research Assistant | 09/2024 - 05/2025</h4>
-                <ul>
-                    <li>Developed a custom, multi-step bioinformatics pipeline in R to automate and standardize complex analyses for systems immuno-oncology. This pipeline processed two distinct genomic modalities-publicly available single-cell and bulk RNA-sequence data-to conduct transcriptomic analysis of radiation-induced gene expression in cancerous and noncancerous fibroblast cell lines.</li>
-                    <li>Automated analysis enabled the identification of conserved inflammatory and senescence-associated response pathways across varying radiation doses and time points.</li>
-                    <li>Contributed to biomarker discovery efforts to inform radiation therapy response prediction, directly supporting the lab's aim to identify key regulators and biomarkers of immune response.</li>
-                </ul>
-            </div>
-            <div class="card hover-target">
-                <h3>Millennium Corporation</h3>
-                <h4>Cybersecurity Engineering Intern | 06/2024 - 08/2024</h4>
-                <ul>
-                    <li>Collaborated with a team of 12 senior cybersecurity analysts to implement advanced penetration testing and red teaming methodologies, identifying and mitigating over 150 critical system vulnerabilities, which reduced the overall system risk profile.</li>
-                    <li>Utilized tools such as Nmap, Metasploit, and Impacket Python scripts for in-depth reconnaissance, vulnerability assessments, and exploitation activities, increasing threat detection accuracy by 60%.</li>
-                    <li>Delivered comprehensive security presentations to over 30 executive and technical stakeholders, influencing the adoption of three new security policies and enhancing organizational cybersecurity posture by 50%.</li>
-                    <li>Contributed to the Department of Defense's cybersecurity strategies focused on threat mitigation, achieving a 45% increase in network protection efficiency and reducing potential attack vectors.</li>
-                </ul>
-            </div>
-            <div class="card hover-target">
-                <h3>USF Intelligent Computer Networking & Security (ICNS) Laboratory</h3>
-                <h4>REU Research Intern | 07/2023 - 05/2024</h4>
-                <ul>
-                    <li>Led a research initiative to automate Federated Learning processes using Python and the IBM FL framework, optimizing data management and model training efficiency by 25%, which significantly advanced the lab's machine learning research.</li>
-                    <li>Developed aggregator and host codes using PyTorch, NumPy, and TensorFlow libraries, increasing the accuracy and efficiency of training models by 10%.</li>
-                    <li>Conducted a literature review of over 30 research papers on AI and Machine Learning, which supported the development of new methodologies and training materials, resulting in a 40% increase in lab research output.</li>
-                </ul>
-            </div>
-            <div class="card hover-target">
-                <h3>Ombra</h3>
-                <h4>Software Engineering Intern | 08/2023 - 01/2024</h4>
-                <ul>
-                    <li>Directed the full-stack development of an Android biometric fingerprint application using MediaPipe and OpenCV, enhancing fingerprint detection accuracy by 15% and securing two government contracts totaling $350K.</li>
-                    <li>Optimized an SQL database to improve data retrieval speed by 30%, significantly enhancing the application's user experience and contributing to a 20% increase in user engagement.</li>
-                    <li>Developed a Windows application for biometric data analysis and storage, achieving a 98% data accuracy rate through the integration of open-source and commercial ML models.</li>
-                    <li>Implemented software solutions on Raspberry Pi 4 and chemical testing hardware to detect harmful ions in water and soil samples, expanding product offerings and generating an additional $150K in revenue.</li>
-                    <li>Engaged in cross-functional collaboration with internal teams and external stakeholders, improving solution development processes by 40% and driving innovation within the team.</li>
-                </ul>
-            </div>
-            <div class="card hover-target">
-                <h3>Carnegie Mellon University Human-Computer Interaction Institute</h3>
-                <h4>REU Research Intern and Research Paper Co-Author | 05/2022 - 12/2022</h4>
-                <ul>
-                    <li>Developed a Visual Studio Code extension using React.js and Node.js, which increased programming efficiency by 40% by providing advanced filtering and sorting functionalities.</li>
-                    <li>Conducted user studies involving over 50 participants to enhance user interface design, resulting in a 30% increase in user satisfaction based on survey feedback.</li>
-                    <li>Co-authored a research paper presented at CHI 2023, which was cited by other researchers within 6 months of publication, contributing significantly to the Human-Computer Interaction field.</li>
-                    <li>Worked within a team of researchers and developers, using Agile methodologies to iterate and refine software based on user feedback, resulting in a 50% reduction in user-reported issues.</li>
-                </ul>
-            </div>
-            <div class="card hover-target">
-                <h3>Bank of America</h3>
-                <h4>Student Intern | 06/2021 - 08/2021</h4>
-                <ul>
-                    <li>Collaborated with team members from Bank of America and the Boys and Girls Club of Tampa Bay to develop a proposal to enhance youth workforce readiness, resulting in the adoption of 3 new programs.</li>
-                    <li>Managed the Boys and Girls Club of America Tampa Bay database, optimizing data management processes and reducing data retrieval time by 40%.</li>
-                </ul>
-            </div>
-            <div class="card hover-target">
-                <h3>Cyrus Greene Community Center</h3>
-                <h4>After-School Program Founder and Instructor | 01/2019 - 06/2021</h4>
-                <ul>
-                    <li>Founded an after-school coding program for 43 elementary and middle school students from lower-income backgrounds, increasing their exposure to computer programming by 100%.</li>
-                    <li>Developed a curriculum that linked popular video games like Minecraft to coding principles, leading to a 70% improvement in student engagement and understanding of programming concepts.</li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="projects">
-            <h2>Projects</h2>
-            <div class="card hover-target">
-                <h3>NeuroSenseIQ</h3>
-                <h4>Al-Enhanced Real-Time Nerve Response Monitor | 02/2025 - 07/2025</h4>
-                <p>Designed a time-series neural network to analyze pre-processed signals from a simulated patient interface, reducing the time-to-warning for potential nerve fatigue by 30% and improving the detection of subtle anomalies over traditional threshold-based systems by 15%.</p>
-            </div>
-            <div class="card hover-target">
-                <h3>ARQuest: Realm Seekers</h3>
-                <h4>Augmented Reality (AR) Game | 01/2023 - 05/2023</h4>
-                <ul>
-                    <li>Developed an immersive augmented reality (AR) game that combines virtual elements with the real world, allowing players to interact with and capture hidden virtual objects in their physical surroundings.</li>
-                    <li>Utilized ARCore framework and mobile device sensors to create a unique gameplay experience, integrating touchscreen interactions, scoring system, and unlockable features to enhance player engagement.</li>
-                </ul>
-            </div>
-            <div class="card hover-target">
-                <h3>VoiceHome+</h3>
-                <h4>Voice-Controlled Home Automation | 03/2022 - 09/2022</h4>
-                <ul>
-                    <li>Developed a voice-controlled home automation system using Python, enabling hands-free control of lights, appliances, temperature, and smart devices through voice commands.</li>
-                    <li>Utilized speech recognition and natural language processing techniques to interpret spoken commands, creating a seamless and intuitive user experience for home automation.</li>
-                </ul>
-            </div>
-            <div class="card hover-target">
-                <h3>My English Chị</h3>
-                <h4>English Learning Website | 10/2021 - 12/2022</h4>
-                <ul>
-                    <li>Developed a website using JavaScript that teaches ~20 users the English language from the perspective of a Vietnamese speaker who resides in the United States.</li>
-                    <li>Formed curriculums that would allow for users to interact with the information that is presented.</li>
-                </ul>
-            </div>
-            <div class="card hover-target">
-                <h3>Mindful.ly</h3>
-                <h4>Time Tracking iOS Application | 05/2022 - 06/2022</h4>
-                <p>Formulated and developed a simplified time tracker that divides time spent during the day into four sections: mindless work, mindless play, mindful play, and mindful work</p>
-            </div>
-            <div class="card hover-target">
-                <h3>Tabatha YYC Chatbot</h3>
-                <h4>Mental Health Chatbot | 04/2021 - 05/2022</h4>
-                <ul>
-                    <li>Led the development of a chatbot using Python to provide ~200 young adults from the Ybor Youth Clinic and 50,000+ University of South Florida students with effective access to mental health resources.</li>
-                    <li>Participated in biweekly meetings with a team of 6 to present progress updates in collaboration with the University of South Florida College of Behavioral and Community Sciences.</li>
-                </ul>
-            </div>
-            <div class="card hover-target">
-                <h3>DreamReady</h3>
-                <h4>Health Tracking App | 05/2020 - 07/2020</h4>
-                <p>Engineered an iOS mobile application that paired with an Arduino Pulse Monitor to monitor sleep patterns through heartbeat, and analyze and report the respective data.</p>
-            </div>
-        </section>
-        
-        <section id="contact">
-            <h2>Let's Connect</h2>
-            <p>I am currently exploring new opportunities in software and ML/AI engineering.</p>
-            <p><a href="mailto:qndang10@gmail.com" class="hover-target" style="color: var(--primary-color); text-decoration: none; font-size: 1.5rem; font-weight: 600;">qndang10@gmail.com</a></p>
-        </section>
-    </div>
+    <footer>
+        <p>© <span id="year">2026</span> Quynh Nhu Dang · Tampa, FL · Designed &amp; built by hand with HTML, CSS and vanilla JavaScript.</p>
+    </footer>
 
     <script>
-        if (window.matchMedia("(pointer: fine)").matches) {
-            
+        document.documentElement.classList.add('js');
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        /* ---------- Navigation: mobile menu, scrolled state, active section ---------- */
+        const nav = document.querySelector('nav');
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        function setMenu(open) {
+            nav.classList.toggle('open', open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+        }
+        menuToggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+        navLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && nav.classList.contains('open')) {
+                setMenu(false);
+                menuToggle.focus();
+            }
+        });
+
+        const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        if ('IntersectionObserver' in window) {
+            const linkFor = id => document.querySelector(`.nav-links a[href="#${id}"]`);
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const link = linkFor(entry.target.id);
+                    if (!link) return;
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(l => l.removeAttribute('aria-current'));
+                        link.setAttribute('aria-current', 'true');
+                    }
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            document.querySelectorAll('main section[id]').forEach(s => sectionObserver.observe(s));
+        }
+
+        /* ---------- Project filters ---------- */
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projects = document.querySelectorAll('.project-card[data-categories]');
+        const filterStatus = document.getElementById('filter-status');
+        const emptyState = document.getElementById('projects-empty');
+
+        const inCategory = (el, filter) =>
+            filter === 'all' || el.dataset.categories.split(/\s+/).includes(filter);
+
+        filterButtons.forEach(btn => {
+            const count = [...projects].filter(p => inCategory(p, btn.dataset.filter)).length;
+            btn.querySelector('.filter-count').textContent = count;
+        });
+
+        function applyFilter(filter, announce) {
+            let visible = 0;
+            projects.forEach(p => {
+                const show = inCategory(p, filter);
+                p.hidden = !show;
+                if (show) visible++;
+            });
+            document.querySelectorAll('[data-group]').forEach(group => {
+                const anyVisible = group.querySelector('.project-card:not([hidden])');
+                group.hidden = !anyVisible;
+                const title = document.querySelector(`[data-group-title="${group.dataset.group}"]`);
+                if (title) title.hidden = !anyVisible;
+            });
+            emptyState.hidden = visible > 0;
+            filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+            const activeBtn = document.querySelector(`.filter-btn[data-filter="${filter}"]`);
+            const label = activeBtn.firstChild.textContent.trim();
+            filterStatus.textContent = filter === 'all'
+                ? `Showing all ${visible} projects.`
+                : `Showing ${visible} ${visible === 1 ? 'project' : 'projects'} in ${label}.`;
+        }
+        filterButtons.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+        applyFilter('all');
+
+        /* ---------- Custom cursor + 3D hero tilt (fine pointers only) ---------- */
+        if (hasFinePointer && !prefersReducedMotion) {
+            document.documentElement.classList.add('has-custom-cursor');
             const cursorDot = document.querySelector('.cursor-dot');
             const cursorOutline = document.querySelector('.cursor-outline');
-            const hoverTargets = document.querySelectorAll('.hover-target, a');
 
-            window.addEventListener('mousemove', function(e) {
+            window.addEventListener('mousemove', function (e) {
                 const posX = e.clientX;
                 const posY = e.clientY;
-                
                 cursorDot.style.left = `${posX}px`;
                 cursorDot.style.top = `${posY}px`;
-                
                 cursorOutline.animate({
                     left: `${posX}px`,
                     top: `${posY}px`
                 }, { duration: 500, fill: "forwards" });
             });
 
-            hoverTargets.forEach(target => {
-                target.addEventListener('mouseenter', () => cursorOutline.classList.add('hover'));
-                target.addEventListener('mouseleave', () => cursorOutline.classList.remove('hover'));
+            // Delegated so it also covers elements revealed later (filters, details).
+            const interactive = 'a, button, summary, .card, .icon-list li, .skill-tag';
+            document.addEventListener('mouseover', (e) => {
+                if (e.target.closest(interactive)) cursorOutline.classList.add('hover');
+            });
+            document.addEventListener('mouseout', (e) => {
+                if (e.target.closest(interactive) && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(interactive))) {
+                    cursorOutline.classList.remove('hover');
+                }
             });
 
             const heroImg = document.getElementById('interactive-img');
             const heroSection = document.querySelector('.hero');
+            const tiltEnabled = window.matchMedia('(min-width: 1081px)');
 
             heroSection.addEventListener('mousemove', (e) => {
+                if (!tiltEnabled.matches) return;
                 const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
                 const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
-                
                 heroImg.style.transform = `perspective(1000px) rotateY(${-xAxis}deg) rotateX(${yAxis}deg) scale3d(1.05, 1.05, 1.05)`;
             });
-
             heroSection.addEventListener('mouseleave', () => {
                 heroImg.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)`;
             });
         }
 
+        /* ---------- Typewriter (article "A"/"An" follows the role) ---------- */
         const roles = ["AI ENGINEER", "FULL-STACK DEVELOPER", "SOFTWARE ENGINEER"];
-        let roleIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
         const typeTextElement = document.getElementById("type-text");
+        const articleElement = document.getElementById("role-article");
+        const articleFor = role => /^[AEIOU]/.test(role) ? "An" : "A";
 
-        function typeEffect() {
-            const currentRole = roles[roleIndex];
-            if (isDeleting) {
-                typeTextElement.textContent = currentRole.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typeTextElement.textContent = currentRole.substring(0, charIndex + 1);
-                charIndex++;
-            }
+        if (!prefersReducedMotion) {
+            let roleIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            typeTextElement.textContent = "";
+            articleElement.textContent = articleFor(roles[0]);
 
-            let typeSpeed = isDeleting ? 50 : 100;
-            if (!isDeleting && charIndex === currentRole.length) {
-                typeSpeed = 2000; 
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-                typeSpeed = 500; 
+            function typeEffect() {
+                const currentRole = roles[roleIndex];
+                if (isDeleting) {
+                    typeTextElement.textContent = currentRole.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typeTextElement.textContent = currentRole.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let typeSpeed = isDeleting ? 50 : 100;
+                if (!isDeleting && charIndex === currentRole.length) {
+                    typeSpeed = 2000;
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    articleElement.textContent = articleFor(roles[roleIndex]);
+                    typeSpeed = 500;
+                }
+                setTimeout(typeEffect, typeSpeed);
             }
-            setTimeout(typeEffect, typeSpeed);
+            setTimeout(typeEffect, 1000);
         }
-        setTimeout(typeEffect, 1000);
     </script>
 </body>
 </html>
