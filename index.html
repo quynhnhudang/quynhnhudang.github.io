@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quynh Nhu Dang | Software Engineer</title>
-    <meta name="description" content="Quynh Nhu Dang — software engineer and USF Computer Science graduate building across AI/ML, systems, full-stack and cybersecurity. Projects, experience and research.">
+    <meta name="description" content="Quynh Nhu Dang — software engineer finishing a B.S. in Computer Science at the University of South Florida (December 2026), building across AI/ML, systems, full-stack and cybersecurity. Projects, experience, research and leadership.">
     <meta name="theme-color" content="#0a0a0a">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Quynh Nhu Dang | Software Engineer">
@@ -633,6 +633,61 @@
         .timeline ul:not(.tech-tags) { margin: 0; }
 
         /* ==========================================================
+           Education & leadership
+           ========================================================== */
+        .about-body a { color: var(--primary-color); text-decoration: none; border-bottom: 1px dashed currentColor; }
+        .edu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+        .edu-grid .card { margin-bottom: 0; }
+        .sub-title {
+            margin: 0 0 1.25rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--primary-color);
+        }
+        .edu-school { margin: 0 0 0.25rem; font-size: 1.3rem; font-weight: 600; color: var(--heading-color); }
+        .edu-meta { margin: 0.25rem 0 0; font-size: 0.9rem; color: var(--muted-color); }
+        .edu-grid .metrics { grid-template-columns: 1fr 1fr; margin-top: 1.25rem; }
+        .cert-list { list-style: none; padding: 0; margin: 0; }
+        .cert-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem 1rem;
+            flex-wrap: wrap;
+            margin: 0;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .cert-list li:first-child { padding-top: 0; }
+        .cert-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+        .cert-name { color: var(--heading-color); font-weight: 500; }
+        .cert-issuer { font-size: 0.85rem; color: var(--muted-color); }
+        #education .project-group-title { margin-top: 3rem; }
+        .leader-grid {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .leader-card { margin: 0; }
+        .leader-wide { grid-column: 1 / -1; }
+        .leader-card h4 { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 600; color: var(--primary-color); }
+        .leader-roles { margin: 0; display: grid; gap: 1rem; }
+        .leader-wide .leader-roles { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1.25rem 2rem; }
+        .leader-roles dt { font-weight: 600; color: var(--text-color); }
+        .leader-date { display: block; font-weight: 400; font-size: 0.82rem; color: var(--muted-color); }
+        .leader-roles dd { margin: 0.35rem 0 0; font-size: 0.93rem; color: var(--muted-color); }
+
+        /* ==========================================================
            Projects
            ========================================================== */
         .filter-bar {
@@ -714,6 +769,7 @@
         .project-body li { margin-bottom: 0.6rem; }
         .project-aside > * + * { margin-top: 1.5rem; }
         .project-aside .tech-tags { margin-top: 0; }
+        .project-aside > div + .project-status { margin-top: 1.25rem; }
 
         .metrics {
             margin: 0;
@@ -940,6 +996,7 @@
             .about-grid { grid-template-columns: 1fr; }
             .principles { grid-template-columns: 1fr; }
             .skills-split { grid-template-columns: 1fr; }
+            .edu-grid, .leader-grid { grid-template-columns: minmax(0, 1fr); }
             .skills-category h3 { text-align: center; }
             .skills-list { justify-content: center; }
             .contact-card { padding: 2.5rem 1.5rem; }
@@ -995,6 +1052,7 @@
             <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
@@ -1048,17 +1106,18 @@
             <h2 id="about-title"><span class="section-num">01</span> About</h2>
             <div class="about-grid">
                 <div class="card">
-                    <p class="about-lead">I'm a Tampa-based software engineer with a <strong>B.S. in Computer Science</strong> from the University of South Florida.</p>
+                    <p class="about-lead">I'm a Tampa-based software engineer finishing a <strong>B.S. in Computer Science</strong> at the University of South Florida's Judy Genshaft Honors College, graduating in December 2026.</p>
                     <div class="about-body">
                         <p>My work has taken me from <strong>surgical robotics software</strong> at Medtronic and <strong>penetration testing</strong> supporting Department of Defense cybersecurity, to <strong>cancer genomics</strong> at Moffitt, <strong>federated learning</strong> research at USF, and <strong>human-computer interaction</strong> research at Carnegie Mellon.</p>
-                        <p style="margin-bottom:0">On my own time I build systems end to end: multi-agent AI assistants grounded in knowledge graphs, a C++ order-matching engine with ML trade surveillance, CUDA/TensorRT edge-inference pipelines, and full-stack apps on .NET, Angular and React.</p>
+                        <p>On my own time I build systems end to end: multi-agent AI assistants grounded in knowledge graphs, an access-controlled RAG service, a C++ order-matching engine with ML trade surveillance, CUDA/TensorRT edge-inference pipelines, and full-stack apps on .NET, Angular and React.</p>
+                        <p style="margin-bottom:0">Outside engineering, I've served as a senator and committee chair in <a href="#education">USF Student Government</a>, led Girls Who Code at USF as vice president, and founded an after-school coding program for 43 students. I'm fluent in English, Vietnamese and Cantonese.</p>
                     </div>
                 </div>
                 <ul class="facts" aria-label="At a glance">
-                    <li><span class="fact-value">7</span><span class="fact-label">industry &amp; research roles</span></li>
-                    <li><span class="fact-value">16</span><span class="fact-label">projects across AI, systems &amp; hardware</span></li>
-                    <li><span class="fact-value">5</span><span class="fact-label">certifications incl. Security+ &amp; PenTest+</span></li>
-                    <li><span class="fact-value">B.S.</span><span class="fact-label">Computer Science, University of South Florida</span></li>
+                    <li><span class="fact-value">8</span><span class="fact-label">industry &amp; research roles</span></li>
+                    <li><span class="fact-value">17</span><span class="fact-label">projects across AI, systems &amp; hardware</span></li>
+                    <li><span class="fact-value">3.98</span><span class="fact-label">GPA, B.S. Computer Science, University of South Florida</span></li>
+                    <li><span class="fact-value">4</span><span class="fact-label">certifications incl. CompTIA Security+ &amp; Azure AI Fundamentals</span></li>
                 </ul>
             </div>
 
@@ -1122,7 +1181,7 @@
                         <li><i class="devicon-jupyter-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Jupyter</span></li>
                     </ul>
                     <ul class="skills-list" style="margin-top:1.5rem" aria-label="More AI and ML tools">
-                        <li><span class="skill-tag">LangGraph</span></li><li><span class="skill-tag">LLM APIs (Claude, OpenAI)</span></li><li><span class="skill-tag">MediaPipe</span></li><li><span class="skill-tag">Whisper</span></li><li><span class="skill-tag">ONNX</span></li><li><span class="skill-tag">TensorRT</span></li><li><span class="skill-tag">CUDA</span></li><li><span class="skill-tag">IBM Federated Learning</span></li><li><span class="skill-tag">Bioinformatics (scRNA-seq)</span></li>
+                        <li><span class="skill-tag">LangGraph</span></li><li><span class="skill-tag">LLM APIs (Claude, OpenAI)</span></li><li><span class="skill-tag">RAG (pgvector, Ollama)</span></li><li><span class="skill-tag">MediaPipe</span></li><li><span class="skill-tag">Whisper</span></li><li><span class="skill-tag">ONNX</span></li><li><span class="skill-tag">TensorRT</span></li><li><span class="skill-tag">CUDA</span></li><li><span class="skill-tag">IBM Federated Learning</span></li><li><span class="skill-tag">Bioinformatics (scRNA-seq)</span></li>
                     </ul>
                 </div>
 
@@ -1130,7 +1189,7 @@
                     <h3>Backend, Databases &amp; Frontend</h3>
                     <ul class="icon-list">
                         <li><i class="devicon-fastapi-plain skill-icon" aria-hidden="true"></i><span class="skill-name">FastAPI</span></li>
-                        <li><i class="devicon-dotnetcore-plain skill-icon" aria-hidden="true"></i><span class="skill-name">ASP.NET Core</span></li>
+                        <li><i class="devicon-dotnetcore-plain skill-icon" aria-hidden="true"></i><span class="skill-name">.NET / ASP.NET Core</span></li>
                         <li><i class="devicon-nodejs-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Node.js</span></li>
                         <li><i class="devicon-express-original skill-icon" aria-hidden="true"></i><span class="skill-name">Express</span></li>
                         <li><i class="devicon-react-original skill-icon" aria-hidden="true"></i><span class="skill-name">React</span></li>
@@ -1152,9 +1211,11 @@
                         <li><i class="devicon-amazonwebservices-plain-wordmark skill-icon" aria-hidden="true"></i><span class="skill-name">AWS</span></li>
                         <li><i class="devicon-linux-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Linux</span></li>
                         <li><i class="devicon-nginx-original skill-icon" aria-hidden="true"></i><span class="skill-name">nginx</span></li>
+                        <li><i class="devicon-git-plain skill-icon" aria-hidden="true"></i><span class="skill-name">Git</span></li>
+                        <li><i class="devicon-github-original skill-icon" aria-hidden="true"></i><span class="skill-name">GitHub</span></li>
                         <li><i class="devicon-githubactions-plain skill-icon" aria-hidden="true"></i><span class="skill-name">GitHub Actions</span></li>
                         <li><i class="devicon-gitlab-plain skill-icon" aria-hidden="true"></i><span class="skill-name">GitLab CI</span></li>
-                        <li><i class="devicon-github-original skill-icon" aria-hidden="true"></i><span class="skill-name">GitHub</span></li>
+                        <li><i class="devicon-jenkins-line skill-icon" aria-hidden="true"></i><span class="skill-name">Jenkins</span></li>
                         <li><i class="devicon-cmake-plain skill-icon" aria-hidden="true"></i><span class="skill-name">CMake</span></li>
                     </ul>
                 </div>
@@ -1169,19 +1230,19 @@
                     <div class="skills-category">
                         <h3>Hardware &amp; Embedded</h3>
                         <ul class="skills-list">
-                            <li><span class="skill-tag">Microcontrollers</span></li><li><span class="skill-tag">Digital Signal Processors</span></li><li><span class="skill-tag">Motor Controllers</span></li><li><span class="skill-tag">Raspberry Pi</span></li><li><span class="skill-tag">Arduino</span></li><li><span class="skill-tag">ARCore</span></li>
+                            <li><span class="skill-tag">Microcontrollers</span></li><li><span class="skill-tag">Digital Signal Processors</span></li><li><span class="skill-tag">Motor Controllers</span></li><li><span class="skill-tag">Low-/High-Pass Filtering</span></li><li><span class="skill-tag">Analog-to-Digital Converters</span></li><li><span class="skill-tag">Raspberry Pi</span></li><li><span class="skill-tag">Arduino</span></li><li><span class="skill-tag">ARCore</span></li>
                         </ul>
                     </div>
                     <div class="skills-category">
                         <h3>Methodologies</h3>
                         <ul class="skills-list">
-                            <li><span class="skill-tag">Agile / Scrum</span></li><li><span class="skill-tag">Unit Testing</span></li><li><span class="skill-tag">CI/CD Pipelines</span></li><li><span class="skill-tag">RESTful APIs</span></li><li><span class="skill-tag">User Studies</span></li>
+                            <li><span class="skill-tag">Agile / Scrum</span></li><li><span class="skill-tag">CI/CD Pipelines</span></li><li><span class="skill-tag">RESTful APIs</span></li><li><span class="skill-tag">User Studies</span></li>
                         </ul>
                     </div>
                     <div class="skills-category">
-                        <h3>Certifications</h3>
+                        <h3>Testing &amp; Code Quality</h3>
                         <ul class="skills-list">
-                            <li><span class="skill-tag">CompTIA Security+</span></li><li><span class="skill-tag">CompTIA PenTest+</span></li><li><span class="skill-tag">Scrum.org PSD I</span></li><li><span class="skill-tag">AWS Cloud Practitioner</span></li><li><span class="skill-tag">AWS AI Practitioner</span></li>
+                            <li><span class="skill-tag">Unit Testing</span></li><li><span class="skill-tag">pytest</span></li><li><span class="skill-tag">xUnit</span></li><li><span class="skill-tag">Vitest</span></li><li><span class="skill-tag">ruff</span></li><li><span class="skill-tag">mypy (strict)</span></li>
                         </ul>
                     </div>
                 </div>
@@ -1205,12 +1266,12 @@
                             <p class="role-meta"><span class="badge badge-industry">Industry</span><span>06/2025 – 08/2025</span></p>
                         </header>
                         <ul>
-                            <li>Optimized the Hugo RAS robotic arm control algorithms using C++, achieving a 15% reduction in command response latency and improving the stability of surgical tool movements under load, which was validated through internal simulation tests.</li>
-                            <li>Designed and implemented Python scripts to automate data parsing and analysis from surgical logs, effectively reducing manual data processing time by 10% and accelerating critical clinical research efforts.</li>
-                            <li>Architected and trained an AI-powered CI/CD-ready tool in Python, integrating GitLab and Medtronic GPT to automate merge request reviews, delivering a functional prototype poised to reduce initial manual review effort by an estimated 25-40% and establishing a new capability for automated code quality assurance.</li>
+                            <li>Optimized real-time Hugo RAS robotic arm control algorithms in C++, reducing command response latency by 15% and improving the stability of surgical tool movements under load, validated through internal simulation tests.</li>
+                            <li>Architected a Python prototype integrating Jenkins, GitLab and Medtronic's internal GPT model to automate builds, tests and merge request reviews, with an estimated 25–40% reduction in initial manual review effort.</li>
+                            <li>Wrote Python scripts to automate parsing and analysis of surgical log data, cutting manual processing time by 10% and accelerating clinical research efforts.</li>
                         </ul>
                         <ul class="tech-tags" aria-label="Technologies">
-                            <li>C++</li><li>Python</li><li>Surgical robotics</li><li>GitLab</li><li>LLMs</li><li>CI/CD</li>
+                            <li>C++</li><li>Python</li><li>Surgical robotics</li><li>Jenkins</li><li>GitLab</li><li>LLMs</li><li>CI/CD</li>
                         </ul>
                     </article>
                 </li>
@@ -1243,10 +1304,10 @@
                             <p class="role-meta"><span class="badge badge-industry">Industry</span><span>06/2024 – 08/2024</span></p>
                         </header>
                         <ul>
-                            <li>Collaborated with a team of 12 senior cybersecurity analysts to implement advanced penetration testing and red teaming methodologies, identifying and mitigating over 150 critical system vulnerabilities, which reduced the overall system risk profile.</li>
-                            <li>Utilized tools such as Nmap, Metasploit, and Impacket Python scripts for in-depth reconnaissance, vulnerability assessments, and exploitation activities, increasing threat detection accuracy by 60%.</li>
-                            <li>Delivered comprehensive security presentations to over 30 executive and technical stakeholders, influencing the adoption of three new security policies and enhancing organizational cybersecurity posture by 50%.</li>
-                            <li>Contributed to the Department of Defense's cybersecurity strategies focused on threat mitigation, achieving a 45% increase in network protection efficiency and reducing potential attack vectors.</li>
+                            <li>Collaborated with a team of 12 senior cybersecurity analysts on penetration testing and red teaming, identifying and mitigating 150+ critical system vulnerabilities and reducing the overall system risk profile by 33%.</li>
+                            <li>Used Nmap, Metasploit and custom Impacket Python scripts for reconnaissance, vulnerability assessment and exploitation activities.</li>
+                            <li>Presented findings to 30+ executive and technical stakeholders, informing the adoption of three new security policies.</li>
+                            <li>Contributed to Department of Defense threat-mitigation strategies aimed at reducing potential attack vectors.</li>
                         </ul>
                         <ul class="tech-tags" aria-label="Technologies">
                             <li>Penetration testing</li><li>Red teaming</li><li>Nmap</li><li>Metasploit</li><li>Impacket</li><li>Python</li>
@@ -1263,9 +1324,9 @@
                             <p class="role-meta"><span class="badge badge-research">Research</span><span>07/2023 – 05/2024</span></p>
                         </header>
                         <ul>
-                            <li>Led a research initiative to automate Federated Learning processes using Python and the IBM FL framework, optimizing data management and model training efficiency by 25%, which significantly advanced the lab's machine learning research.</li>
-                            <li>Developed aggregator and host codes using PyTorch, NumPy, and TensorFlow libraries, increasing the accuracy and efficiency of training models by 10%.</li>
-                            <li>Conducted a literature review of over 30 research papers on AI and Machine Learning, which supported the development of new methodologies and training materials, resulting in a 40% increase in lab research output.</li>
+                            <li>Automated Federated Learning workflows in Python using the IBM FL framework, improving data management and model training efficiency by 25%.</li>
+                            <li>Developed aggregator and host code with PyTorch, NumPy and TensorFlow, improving the accuracy and efficiency of model training by 10%.</li>
+                            <li>Conducted a literature review of 30+ research papers on AI and machine learning, supporting the development of new methodologies and training materials.</li>
                         </ul>
                         <ul class="tech-tags" aria-label="Technologies">
                             <li>Federated learning</li><li>IBM FL</li><li>PyTorch</li><li>TensorFlow</li><li>NumPy</li><li>Python</li>
@@ -1282,14 +1343,13 @@
                             <p class="role-meta"><span class="badge badge-industry">Industry</span><span>08/2023 – 01/2024</span></p>
                         </header>
                         <ul>
-                            <li>Directed the full-stack development of an Android biometric fingerprint application using MediaPipe and OpenCV, enhancing fingerprint detection accuracy by 15% and securing two government contracts totaling $350K.</li>
-                            <li>Optimized an SQL database to improve data retrieval speed by 30%, significantly enhancing the application's user experience and contributing to a 20% increase in user engagement.</li>
-                            <li>Developed a Windows application for biometric data analysis and storage, achieving a 98% data accuracy rate through the integration of open-source and commercial ML models.</li>
-                            <li>Implemented software solutions on Raspberry Pi 4 and chemical testing hardware to detect harmful ions in water and soil samples, expanding product offerings and generating an additional $150K in revenue.</li>
-                            <li>Engaged in cross-functional collaboration with internal teams and external stakeholders, improving solution development processes by 40% and driving innovation within the team.</li>
+                            <li>Led full-stack development of an Android biometric fingerprint application using MediaPipe and OpenCV, improving fingerprint detection accuracy by 15% and helping secure two government contracts worth $350K.</li>
+                            <li>Developed a C# Windows application for biometric data analysis and storage, integrating open-source and commercial machine learning models and reaching 98% data accuracy.</li>
+                            <li>Optimized SQL database queries behind the biometric application, improving data retrieval speed by 30% and application responsiveness.</li>
+                            <li>Deployed software on Raspberry Pi 4 with chemical-testing hardware to detect harmful ions in water and soil samples, supporting a product expansion that generated $150K in additional revenue.</li>
                         </ul>
                         <ul class="tech-tags" aria-label="Technologies">
-                            <li>Android</li><li>MediaPipe</li><li>OpenCV</li><li>SQL</li><li>Raspberry Pi 4</li><li>Windows</li><li>Biometrics</li>
+                            <li>Android</li><li>C#</li><li>MediaPipe</li><li>OpenCV</li><li>SQL</li><li>Raspberry Pi 4</li><li>Windows</li><li>Biometrics</li>
                         </ul>
                     </article>
                 </li>
@@ -1303,9 +1363,9 @@
                             <p class="role-meta"><span class="badge badge-research">Research</span><span>05/2022 – 12/2022</span></p>
                         </header>
                         <ul>
-                            <li>Developed a Visual Studio Code extension using React.js and Node.js, which increased programming efficiency by 40% by providing advanced filtering and sorting functionalities.</li>
-                            <li>Conducted user studies involving over 50 participants to enhance user interface design, resulting in a 30% increase in user satisfaction based on survey feedback.</li>
-                            <li>Worked within a team of researchers and developers, using Agile methodologies to iterate and refine software based on user feedback, resulting in a 50% reduction in user-reported issues.</li>
+                            <li>Built a Visual Studio Code extension with React and Node.js, adding advanced filtering and sorting that increased programming efficiency by 40%.</li>
+                            <li>Conducted user studies with 50+ participants to improve the interface design.</li>
+                            <li>Worked with a team of researchers and developers, refining the software in Agile iterations based on user feedback and reducing user-reported issues by 50%.</li>
                         </ul>
                         <ul class="tech-tags" aria-label="Technologies">
                             <li>React</li><li>Node.js</li><li>VS Code extension API</li><li>User studies</li><li>HCI research</li>
@@ -1317,13 +1377,13 @@
                         <header class="role-head">
                             <div>
                                 <h3>Bank of America</h3>
-                                <p class="role-title">Student Intern</p>
+                                <p class="role-title">Student Intern, Student Leaders Program</p>
                             </div>
                             <p class="role-meta"><span class="badge badge-industry">Industry</span><span>06/2021 – 08/2021</span></p>
                         </header>
                         <ul>
                             <li>Collaborated with team members from Bank of America and the Boys and Girls Club of Tampa Bay to develop a proposal to enhance youth workforce readiness, resulting in the adoption of 3 new programs.</li>
-                            <li>Managed the Boys and Girls Club of America Tampa Bay database, optimizing data management processes and reducing data retrieval time by 40%.</li>
+                            <li>Managed the Boys and Girls Club of Tampa Bay database, optimizing data management processes and reducing data retrieval time by 40%.</li>
                         </ul>
                         <ul class="tech-tags" aria-label="Skills">
                             <li>Data management</li><li>Program proposal</li><li>Cross-organization collaboration</li>
@@ -1348,7 +1408,120 @@
                         </ul>
                     </article>
                 </li>
+                <li>
+                    <article class="card">
+                        <header class="role-head">
+                            <div>
+                                <h3>NASA Ames Research Center</h3>
+                                <p class="role-title">Research and Development Intern, Aviation Division</p>
+                            </div>
+                            <p class="role-meta"><span class="badge badge-research">Research</span><span>05/2020 – 07/2020 · Remote</span></p>
+                        </header>
+                        <ul>
+                            <li>Selected as a summer intern on the Air Traffic Research and Development project, working with a team of 5 interns to develop Green Aviation R&amp;D recommendations.</li>
+                            <li>Collaborated with NASA Ames experts and engineers on research reports and presentations, contributing to a 30% improvement in the division's project planning and execution strategies.</li>
+                        </ul>
+                        <ul class="tech-tags" aria-label="Skills">
+                            <li>Aviation research</li><li>Green aviation</li><li>Technical reports</li><li>Presentations</li>
+                        </ul>
+                    </article>
+                </li>
             </ol>
+        </section>
+
+        <!-- =====================================================
+             EDUCATION & LEADERSHIP
+             ===================================================== -->
+        <section id="education" aria-labelledby="education-title">
+            <h2 id="education-title"><span class="section-num">04</span> Education &amp; Leadership</h2>
+
+            <div class="edu-grid">
+                <article class="card">
+                    <h3 class="sub-title">Education</h3>
+                    <h4 class="edu-school">University of South Florida</h4>
+                    <p class="role-title">Bachelor of Science in Computer Science</p>
+                    <p class="edu-meta">Judy Genshaft Honors College · Tampa, FL</p>
+                    <dl class="metrics">
+                        <div><dt>Cumulative GPA</dt><dd>3.98 / 4.00</dd></div>
+                        <div><dt>Expected graduation</dt><dd>Dec 2026</dd></div>
+                    </dl>
+                </article>
+                <article class="card">
+                    <h3 class="sub-title">Certifications</h3>
+                    <ul class="cert-list">
+                        <li><span class="cert-name">CompTIA Security+</span><span class="cert-issuer">CompTIA</span></li>
+                        <li><span class="cert-name">CompTIA PenTest+</span><span class="cert-issuer">CompTIA</span></li>
+                        <li><span class="cert-name">Microsoft Certified: Azure AI Fundamentals</span><span class="cert-issuer">Microsoft</span></li>
+                        <li><span class="cert-name">Professional Scrum Developer I (PSD I)</span><span class="cert-issuer">Scrum.org</span></li>
+                    </ul>
+                </article>
+            </div>
+
+            <h3 class="project-group-title">Leadership &amp; service</h3>
+            <ul class="leader-grid">
+                <li class="card leader-card leader-wide">
+                    <h4>USF Student Government</h4>
+                    <dl class="leader-roles">
+                        <div>
+                            <dt>Relations Committee Chair <span class="leader-date">05/2024 – 05/2025</span></dt>
+                            <dd>Led a 16-member committee strengthening communication between the student body, university leadership and state and local government, resolving 12 escalated student concerns and cutting average issue-response time from 1 month to 2 weeks.</dd>
+                        </div>
+                        <div>
+                            <dt>Senator <span class="leader-date">10/2021 – 05/2024</span></dt>
+                            <dd>One of 15 senators elected from a pool of 70+ candidates, representing about 2,343 students and conducting event audits for A&amp;S-funded registered student organizations.</dd>
+                        </div>
+                        <div>
+                            <dt>Budget Appeals Ad-Hoc Committee Chair <span class="leader-date">03/2022 – 05/2022</span></dt>
+                            <dd>Reviewed student organizations' budget appeals against ASRC funding guidelines for the $18.5 million student-organization events budget.</dd>
+                        </div>
+                    </dl>
+                </li>
+                <li class="card leader-card">
+                    <h4>Girls Who Code</h4>
+                    <dl class="leader-roles">
+                        <div>
+                            <dt>RTX Leadership Fellow, RTX &amp; Girls Who Code <span class="leader-date">08/2023 – 12/2023</span></dt>
+                            <dd>Built project management, communication and job-search skills with peers and industry professionals, and completed a Give Back Project.</dd>
+                        </div>
+                        <div>
+                            <dt>Vice President, USF Chapter <span class="leader-date">05/2022 – 05/2023</span></dt>
+                            <dd>Led the peer mentorship program, organized social and volunteering events, and ran newsletter outreach. Previously chapter secretary (01/2022 – 05/2022).</dd>
+                        </div>
+                    </dl>
+                </li>
+                <li class="card leader-card">
+                    <h4>National Center for Women &amp; Information Technology</h4>
+                    <dl class="leader-roles">
+                        <div>
+                            <dt>Campus Representative <span class="leader-date">08/2023 – 08/2024</span></dt>
+                            <dd>Hosted Aspirations in Computing (AiC) meetups and introductory events at USF, welcomed new members, met with visiting students, and shared NCWIT opportunities with the campus community.</dd>
+                        </div>
+                    </dl>
+                </li>
+                <li class="card leader-card">
+                    <h4>Society of Hispanic Professional Engineers</h4>
+                    <dl class="leader-roles">
+                        <div>
+                            <dt>Event Coordinator, USF Chapter <span class="leader-date">10/2021 – 05/2022</span></dt>
+                            <dd>Coordinated 10+ social events in a semester across in-person and virtual formats, and started joint events with other student organizations.</dd>
+                        </div>
+                    </dl>
+                </li>
+                <li class="card leader-card">
+                    <h4>Teen Connect Tampa Bay</h4>
+                    <dl class="leader-roles">
+                        <div>
+                            <dt>Digital Media Manager <span class="leader-date">03/2020 – 06/2021</span></dt>
+                            <dd>One of the five founding members. Wrote grant requests, including to the CDC, helped allocate the grants received, and ran the group's Instagram and youth-led social marketing campaigns.</dd>
+                        </div>
+                    </dl>
+                </li>
+            </ul>
+
+            <h3 class="project-group-title">Memberships</h3>
+            <ul class="skills-list" aria-label="Professional memberships">
+                <li><span class="skill-tag">Association for Computing Machinery (ACM)</span></li><li><span class="skill-tag">IEEE</span></li><li><span class="skill-tag">Society of Women Engineers</span></li><li><span class="skill-tag">Women in CyberSecurity (WiCyS)</span></li><li><span class="skill-tag">ColorStack</span></li><li><span class="skill-tag">Rewriting the Code</span></li><li><span class="skill-tag">AnitaB.org</span></li><li><span class="skill-tag">NCWIT</span></li><li><span class="skill-tag">Girls Who Code</span></li>
+            </ul>
         </section>
 
         <!-- =====================================================
@@ -1357,7 +1530,7 @@
              ai | systems | security | fullstack | research | hardware
              ===================================================== -->
         <section id="projects" aria-labelledby="projects-title">
-            <h2 id="projects-title"><span class="section-num">04</span> Projects</h2>
+            <h2 id="projects-title"><span class="section-num">05</span> Projects</h2>
             <p class="section-intro">From CUDA kernels and a C++ matching engine to multi-agent AI assistants and full-stack apps. Open <strong>Engineering notes</strong> on any project for the design decisions and trade-offs behind it.</p>
 
             <div class="filter-bar" role="group" aria-label="Filter projects by category">
@@ -1470,6 +1643,52 @@
                     <div class="project-links">
                         <a class="btn-link" href="https://github.com/quynhnhudang/security_alert_triage_console" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>View code<span class="sr-only"> for Security Alert Triage Console on GitHub (opens in a new tab)</span></a>
                     </div>
+                </article>
+
+                <!-- SecureRAG -->
+                <article class="card project-card" id="project-securerag" data-categories="ai security systems">
+                    <header class="project-head">
+                        <div>
+                            <p class="eyebrow">Retrieval-augmented generation · Access control</p>
+                            <h3>SecureRAG Campus Assistant</h3>
+                            <p class="project-sub">Role-aware RAG backend that enforces access control inside the retrieval query</p>
+                        </div>
+                        <span class="project-date">2026</span>
+                    </header>
+                    <div class="project-body">
+                        <div>
+                            <p class="project-problem"><strong>Problem.</strong> A campus assistant answering from policy documents must never show a student a staff-only or registrar-only passage. SecureRAG enforces authorization in the database query that retrieves text, before anything can reach a language model, rather than filtering results afterwards.</p>
+                            <span class="label">What I built (Phase 1)</span>
+                            <ul>
+                                <li>Access filtering, similarity threshold, ranking and limit compiled into a <strong>single PostgreSQL + pgvector</strong> statement, with no post-retrieval filtering. An empty set of access levels is refused outright.</li>
+                                <li>An idempotent <strong>Python</strong> ingestion pipeline that fails closed: every document must declare its access level, and an unclassified file aborts the run before anything is written. Unchanged documents are skipped and changed ones replaced, never duplicated.</li>
+                                <li>Paragraph- and table-aware chunking that never splits a table row and repeats the table header in each chunk, embedded locally with <strong>Ollama</strong> (nomic-embed-text).</li>
+                                <li>Database constraints that reject a chunk whose access level differs from its document's, a <strong>FastAPI</strong> health endpoint, and Docker Compose for Postgres 16 and the API.</li>
+                            </ul>
+                        </div>
+                        <div class="project-aside">
+                            <div>
+                                <span class="label">Verification</span>
+                                <dl class="metrics">
+                                    <div><dt>Automated tests (unit + database integration)</dt><dd>92</dd></div>
+                                    <div><dt>Access-level combinations checked against the compiled SQL</dt><dd>15 / 15</dd></div>
+                                </dl>
+                                <p class="metrics-note">Linted with ruff and type-checked with strict mypy.</p>
+                            </div>
+                            <p class="project-status is-pending">Phase 1 of 4. Authentication, the question-answering endpoint, guardrails and model evaluation are next. Code not yet public.</p>
+                            <ul class="tech-tags" aria-label="Technologies">
+                                <li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>pgvector</li><li>Ollama</li><li>Docker Compose</li><li>pytest</li><li>mypy</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <details class="project-details">
+                        <summary>Engineering notes</summary>
+                        <ul>
+                            <li><strong>Tests that a lucky dataset can't fool.</strong> Unit tests inspect the compiled SQL for every one of the 15 non-empty combinations of the four access levels, so deleting the WHERE clause fails the build even if the sample data happens to return safe results.</li>
+                            <li><strong>Defense in depth.</strong> The database itself rejects unknown access levels and chunks that disagree with their document, and reclassifying a document cascades to its chunks.</li>
+                            <li><strong>Realistic but fictional data.</strong> A deterministic generator produces fictional college policy documents, including deliberately sensitive ones with SSN-like values, so tests can prove public users never retrieve them.</li>
+                        </ul>
+                    </details>
                 </article>
 
                 <!-- TensorVision -->
@@ -1755,11 +1974,11 @@
                     <h3>ARQuest: Realm Seekers</h3>
                     <p class="project-sub">Augmented reality (AR) game · 01/2023 – 05/2023, later rebuilt for the web</p>
                     <ul>
-                        <li>Developed an immersive AR game that combines virtual elements with the real world, letting players find and capture hidden virtual objects in their physical surroundings. Built with <strong>ARCore</strong> and mobile device sensors, with touchscreen interactions, a scoring system and unlockable features.</li>
+                        <li>Developed an immersive AR game in <strong>Java</strong> with <strong>ARCore</strong> and Sceneform that combines virtual elements with the real world, letting players find and capture hidden virtual objects in their physical surroundings. Touchscreen interactions, a scoring system and unlockable features boosted user retention by 20%.</li>
                         <li>Rebuilt it as a full-stack browser game: a <strong>Node/Express</strong> + SQLite backend with bcrypt and JWT auth, saved progress that keeps your best run, and a leaderboard. An optional camera mode uses <strong>MediaPipe</strong> hand tracking so players can pop artifacts by reaching for them.</li>
                     </ul>
                     <ul class="tech-tags" aria-label="Technologies">
-                        <li>ARCore</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>SQLite</li><li>JWT</li><li>MediaPipe</li>
+                        <li>Java</li><li>ARCore</li><li>Sceneform</li><li>Blender</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>SQLite</li><li>JWT</li><li>MediaPipe</li>
                     </ul>
                     <div class="project-links">
                         <a class="btn-link" href="https://github.com/quynhnhudang/arquest-project" target="_blank" rel="noopener noreferrer">View code<span class="sr-only"> for ARQuest on GitHub (opens in a new tab)</span></a>
@@ -1849,9 +2068,9 @@
              CONTACT
              ===================================================== -->
         <section id="contact" aria-labelledby="contact-title">
-            <h2 id="contact-title"><span class="section-num">05</span> Let's Connect</h2>
+            <h2 id="contact-title"><span class="section-num">06</span> Let's Connect</h2>
             <div class="card contact-card">
-                <p>I am currently exploring new opportunities in software and ML/AI engineering. Whether it's a role, a research collaboration, or a project idea, I'd love to hear from you.</p>
+                <p>I graduate in December 2026 and am looking for full-time roles in software and ML/AI engineering. Whether it's a role, a research collaboration, or a project idea, I'd love to hear from you.</p>
                 <a href="mailto:qndang10@gmail.com" class="contact-email">qndang10@gmail.com</a>
                 <div class="contact-links">
                     <a class="btn-link btn-primary" href="mailto:qndang10@gmail.com">
